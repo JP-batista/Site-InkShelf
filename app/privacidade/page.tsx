@@ -1,0 +1,281 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Política de Privacidade — InkShelf",
+  description:
+    "Como o InkShelf trata as informações do usuário: funcionamento 100% local, sem conta, sem anúncios e sem envio de arquivos a servidores.",
+};
+
+const SECTIONS: {
+  num: string;
+  title: string;
+  body: string;
+  list?: string[];
+  after?: string;
+}[] = [
+  {
+    num: "01",
+    title: "Coleta de dados",
+    body: "O InkShelf não exige criação de conta e não possui login próprio. O aplicativo foi desenvolvido para funcionar localmente no dispositivo do usuário. Os arquivos selecionados pelo usuário são utilizados apenas para permitir a organização da biblioteca e a leitura do conteúdo dentro do próprio app.",
+  },
+  {
+    num: "02",
+    title: "Acesso a arquivos do dispositivo",
+    body: "O aplicativo pode acessar arquivos e pastas escolhidos diretamente pelo usuário para permitir a leitura e organização da biblioteca local. Esse acesso é usado exclusivamente para o funcionamento do app.",
+  },
+  {
+    num: "03",
+    title: "Armazenamento local",
+    body: "O InkShelf pode armazenar localmente informações como:",
+    list: [
+      "Progresso de leitura;",
+      "Favoritos;",
+      "Configurações do aplicativo;",
+      "Cache de capas e metadados locais necessários ao funcionamento.",
+    ],
+    after: "Essas informações permanecem no dispositivo do usuário.",
+  },
+  {
+    num: "04",
+    title: "Compartilhamento de dados",
+    body: "O InkShelf não vende os dados do usuário. O InkShelf não compartilha arquivos da biblioteca do usuário com terceiros, exceto se isso vier a ser necessário por integração opcional claramente informada em versões futuras.",
+  },
+  {
+    num: "05",
+    title: "Anúncios e serviços de terceiros",
+    body: "Atualmente, o InkShelf não exibe anúncios e não utiliza serviços de terceiros para publicidade.",
+  },
+  {
+    num: "06",
+    title: "Segurança",
+    body: "O desenvolvedor adota medidas razoáveis para reduzir riscos de acesso não autorizado às informações tratadas pelo aplicativo. No entanto, nenhum método de armazenamento ou transmissão é totalmente isento de riscos.",
+  },
+  {
+    num: "07",
+    title: "Retenção e exclusão de dados",
+    body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android.",
+  },
+  {
+    num: "08",
+    title: "Crianças",
+    body: "O InkShelf não é direcionado especificamente a crianças e não coleta intencionalmente dados pessoais de crianças.",
+  },
+  {
+    num: "09",
+    title: "Alterações nesta política",
+    body: "Esta Política de Privacidade pode ser atualizada periodicamente. A versão mais recente estará sempre disponível nesta página.",
+  },
+];
+
+const RESUMO = [
+  <>
+    Funciona <strong>100% localmente</strong> no seu dispositivo.
+  </>,
+  <>
+    Sem conta, sem login e <strong>sem anúncios</strong>.
+  </>,
+  <>
+    Seus arquivos <strong>nunca são enviados</strong> para servidores nem
+    compartilhados.
+  </>,
+];
+
+function CheckIcon() {
+  return (
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d="M20 6 9 17l-5-5" />
+    </svg>
+  );
+}
+
+export default function Privacidade() {
+  return (
+    // Tema Vermelho fixo nesta página (sem troca de tema) — o wrapper
+    // sobrescreve --accent/--accent-soft localmente, ignorando o tema salvo.
+    <div className={styles.page}>
+      <div className={styles.ambientGlow} aria-hidden="true" />
+
+      <nav className={styles.nav}>
+        <Link href="/" className={styles.brand}>
+          <Image
+            src="/assets/icon-E63946.png"
+            alt="InkShelf"
+            width={36}
+            height={36}
+            className={styles.brandIcon}
+          />
+          <span className={styles.wordmark}>
+            Ink<span className={styles.wordmarkAccent}>Shelf</span>
+          </span>
+        </Link>
+        <Link href="/" className={styles.backLink}>
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <path d="M19 12H5M11 18l-6-6 6-6" />
+          </svg>
+          Voltar ao site
+        </Link>
+      </nav>
+
+      <main className={styles.main}>
+        <p className={styles.kicker}>Política de Privacidade</p>
+        <h1 className={styles.title}>Sua leitura fica com você</h1>
+        <p className={styles.intro}>
+          O InkShelf é um aplicativo de leitura e organização local de arquivos
+          digitais — como CBZ, CBR, ZIP, RAR, PDF e EPUB. Esta política
+          explica, em termos simples, como o app trata as informações do
+          usuário.
+        </p>
+        <div className={styles.updatePill}>
+          <span className={styles.pillDot} />
+          Última atualização: 06/07/2026
+        </div>
+
+        <div className={styles.summaryCard}>
+          <h2 className={styles.summaryTitle}>Em resumo</h2>
+          <div className={styles.summaryList}>
+            {RESUMO.map((item, i) => (
+              <div key={i} className={styles.summaryRow}>
+                <span className={styles.summaryCheck}>
+                  <CheckIcon />
+                </span>
+                <span className={styles.summaryText}>{item}</span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className={styles.sections}>
+          {SECTIONS.map((section, i) => (
+            <section
+              key={section.num}
+              className={`${styles.policySection} ${i > 0 ? styles.policySectionDivided : ""}`}
+            >
+              <h2 className={styles.sectionTitle}>
+                <span className={styles.sectionNum}>{section.num}</span>
+                {section.title}
+              </h2>
+              <p className={styles.sectionBody}>{section.body}</p>
+              {section.list && (
+                <ul className={styles.sectionList}>
+                  {section.list.map((item) => (
+                    <li key={item} className={styles.sectionListItem}>
+                      <span className={styles.listDot} />
+                      {item}
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {section.after && (
+                <p className={styles.sectionAfter}>{section.after}</p>
+              )}
+            </section>
+          ))}
+        </div>
+
+        <section className={styles.contactCard}>
+          <div className={styles.contactGlow} aria-hidden="true" />
+          <div className={styles.contactInner}>
+            <h2 className={styles.sectionTitle}>
+              <span className={styles.sectionNum}>10</span>Contato
+            </h2>
+            <p className={styles.contactIntro}>
+              Em caso de dúvidas sobre esta Política de Privacidade, entre em
+              contato:
+            </p>
+            <div className={styles.contactRows}>
+              <div className={styles.contactRow}>
+                <span className={styles.contactIcon}>
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                    <circle cx="12" cy="7" r="4" />
+                  </svg>
+                </span>
+                <div className={styles.contactInfo}>
+                  <div className={styles.contactLabel}>Desenvolvedor</div>
+                  <div className={styles.contactValue}>
+                    João Pedro Batista Araújo
+                  </div>
+                </div>
+              </div>
+              <div className={styles.contactRow}>
+                <span className={styles.contactIcon}>
+                  <svg
+                    width="19"
+                    height="19"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="2" y="4" width="20" height="16" rx="2" />
+                    <path d="m22 7-10 6L2 7" />
+                  </svg>
+                </span>
+                <div className={styles.contactInfo}>
+                  <div className={styles.contactLabel}>E-mail</div>
+                  <a
+                    href="mailto:jpedro204jp@gmail.com"
+                    className={styles.contactValue}
+                  >
+                    jpedro204jp@gmail.com
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer className={styles.footer}>
+        <Link href="/" className={styles.brand}>
+          <Image
+            src="/assets/icon-E63946.png"
+            alt="InkShelf"
+            width={30}
+            height={30}
+            className={styles.footerIcon}
+          />
+          <span className={styles.footerWordmark}>
+            Ink<span className={styles.wordmarkAccent}>Shelf</span>
+          </span>
+        </Link>
+        <div className={styles.tagline}>
+          Leitor de HQs e livros para Android · CBZ · CBR · ZIP · RAR · PDF ·
+          EPUB
+        </div>
+      </footer>
+    </div>
+  );
+}

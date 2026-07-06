@@ -1,0 +1,154 @@
+.section {
+  position: relative;
+  z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 72px);
+}
+
+.header {
+  max-width: 640px;
+  margin: 0 auto 56px;
+  text-align: center;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  padding: 26px;
+}
+
+.cardTitle {
+  font-size: 19px;
+  font-weight: 600;
+  margin: 0 0 8px;
+}
+
+.cardText {
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Mini-ilustração: Grade */
+.gradePreview {
+  height: 180px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.cover {
+  border-radius: 6px;
+  aspect-ratio: 2/3;
+}
+
+.coverStack {
+  background: linear-gradient(135deg, #3a3a44, #22222a);
+  box-shadow: 3px 3px 0 -1px #2a2a32, 6px 6px 0 -2px #22222a;
+}
+
+.coverAccent {
+  background: linear-gradient(135deg, var(--accent), #a52834);
+}
+
+.coverDark {
+  background: linear-gradient(135deg, #3a3a44, #22222a);
+}
+
+.coverDarker {
+  background: linear-gradient(135deg, #2f2f38, #22222a);
+}
+
+.coverLight {
+  background: linear-gradient(135deg, #42424e, #2a2a32);
+}
+
+/* Mini-ilustração: Lista */
+.listPreview {
+  height: 180px;
+  border-radius: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+  overflow: hidden;
+}
+
+.listRow {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.thumb {
+  width: 34px;
+  height: 46px;
+  border-radius: 5px;
+  flex: none;
+}
+
+.thumbAccent {
+  background: linear-gradient(135deg, var(--accent), #a52834);
+}
+
+.thumbDark {
+  background: linear-gradient(135deg, #3a3a44, #22222a);
+}
+
+.thumbLight {
+  background: linear-gradient(135deg, #42424e, #2a2a32);
+}
+
+.listLines {
+  flex: 1;
+}
+
+.lineTitle {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line2);
+}
+
+.lineSub {
+  height: 6px;
+  border-radius: 4px;
+  background: var(--line);
+  margin-top: 8px;
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 44px;
+}
+
+.pill {
+  font-size: 13.5px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line2);
+  color: var(--muted);
+}

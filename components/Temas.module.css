@@ -1,0 +1,155 @@
+.section {
+  position: relative;
+  z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 72px);
+}
+
+.header {
+  max-width: 660px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+
+.title {
+  margin: 0 0 14px;
+}
+
+.sub {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.iconWrap {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 38px;
+}
+
+.bigIcon {
+  width: 96px;
+  height: 96px;
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 0 6px var(--accent-soft);
+}
+
+.swatches {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 48px;
+}
+
+.swatch {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.18s;
+  padding: 0;
+}
+
+.swatchActive {
+  border-color: var(--line2);
+  transform: scale(1.12);
+}
+
+.previews {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.previewDark,
+.previewLight {
+  width: 200px;
+  border-radius: 26px;
+  padding: 9px;
+  border: 1px solid var(--line2);
+  box-shadow: 0 24px 50px rgba(0, 0, 0, 0.4);
+}
+
+.previewDark {
+  background: #0a0a0c;
+}
+
+.previewLight {
+  background: #f4f1ea;
+}
+
+.previewScreen {
+  border-radius: 20px;
+  overflow: hidden;
+  background: inherit;
+}
+
+.previewHeader {
+  padding: 14px 14px 10px;
+}
+
+.previewTitle {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-size: 15px;
+}
+
+.previewGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 7px;
+  padding: 0 14px 14px;
+}
+
+.previewGrid > div {
+  aspect-ratio: 2/3;
+  border-radius: 5px;
+}
+
+.previewCoverAccent {
+  background: var(--accent);
+}
+
+.previewCoverAccentDim {
+  background: var(--accent);
+  opacity: 0.6;
+}
+
+.previewCoverDark {
+  background: #26262e;
+}
+
+.previewCoverLight {
+  background: #ddd8ce;
+}
+
+.previewTabs {
+  display: flex;
+  justify-content: space-around;
+  padding: 9px 0;
+}
+
+.previewDot,
+.previewDotActive {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+}
+
+.previewDotActive {
+  background: var(--accent);
+}
+
+.previewLabel {
+  text-align: center;
+  font-size: 12px;
+  color: var(--faint);
+  padding: 8px 0 4px;
+}

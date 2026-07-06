@@ -1,0 +1,78 @@
+:root {
+  --bg: #0d0d0f;
+  --bg2: #141418;
+  --bg3: #1c1c22;
+  --surface: #1e1e26;
+  --surface2: #26262f;
+  --line: rgba(255, 255, 255, 0.07);
+  --line2: rgba(255, 255, 255, 0.14);
+  --text: #f0f0f5;
+  --muted: #9090a8;
+  --faint: #5a5a72;
+  --accent: #e63946;
+  --accent-soft: rgba(230, 57, 70, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #0a0a0c;
+  color: var(--text);
+  font-family: var(--font-dm), sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0a0a0c;
+}
+
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+/* Os @keyframes vivem nos CSS Modules que os usam — CSS Modules escopam
+   animation-name, então keyframes globais não são visíveis lá dentro. */
+
+/* ===== Helpers tipográficos compartilhados ===== */
+
+.bebas {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+}
+
+.eyebrow {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 14px;
+}
+
+.h2 {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: clamp(30px, 4.4vw, 54px);
+  line-height: 1.03;
+  letter-spacing: -0.3px;
+  margin: 0;
+}

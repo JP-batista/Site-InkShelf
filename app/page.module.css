@@ -1,0 +1,18 @@
+.site {
+  position: relative;
+  background: var(--bg);
+  overflow-x: hidden;
+}
+
+.ambientGlow {
+  position: absolute;
+  top: -260px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1100px;
+  height: 900px;
+  background: radial-gradient(ellipse at center, var(--accent-soft), transparent 62%);
+  pointer-events: none;
+  filter: blur(20px);
+  z-index: 0;
+}

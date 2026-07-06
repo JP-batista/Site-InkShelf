@@ -1,0 +1,68 @@
+.section {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  padding: clamp(80px, 10vw, 140px) clamp(20px, 5vw, 72px);
+}
+
+.aura {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 900px;
+  height: 600px;
+  background: radial-gradient(ellipse at center bottom, var(--accent-soft), transparent 60%);
+  filter: blur(20px);
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
+}
+
+.title {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: clamp(36px, 6vw, 74px);
+  line-height: 1;
+  letter-spacing: -0.5px;
+  margin: 0 auto;
+  max-width: 800px;
+}
+
+.sub {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--muted);
+  max-width: 520px;
+  margin: 24px auto 40px;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 26px;
+  border-radius: 16px;
+  background: var(--text);
+  color: #0a0a0c;
+  text-decoration: none;
+}
+
+.buttonLabel {
+  text-align: left;
+  line-height: 1.1;
+}
+
+.buttonSmall {
+  display: block;
+  font-size: 12px;
+  opacity: 0.65;
+}
+
+.buttonBig {
+  font-size: 19px;
+  font-weight: 700;
+}

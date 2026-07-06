@@ -1,0 +1,126 @@
+.section {
+  position: relative;
+  z-index: 1;
+  background: var(--bg2);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 52px;
+  align-items: center;
+  padding: clamp(64px, 8vw, 110px) clamp(20px, 5vw, 72px);
+}
+
+.title {
+  margin: 0 0 14px;
+}
+
+.lead {
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0 0 32px;
+  max-width: 520px;
+}
+
+.checks {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.checkRow {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.checkIcon {
+  color: var(--accent);
+  margin-top: 2px;
+}
+
+.checkStrong {
+  font-weight: 600;
+}
+
+.checkRest {
+  color: var(--muted);
+}
+
+.note {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--faint);
+  margin: 28px 0 0;
+  max-width: 480px;
+}
+
+.bookWrap {
+  justify-self: center;
+}
+
+.bookCard {
+  width: 300px;
+  border-radius: 20px;
+  background: #f6f1e7;
+  color: #2a2620;
+  padding: 34px 30px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.chapterLabel {
+  font-family: var(--font-merri), serif;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #a52834;
+  margin-bottom: 16px;
+}
+
+.chapterTitle {
+  font-family: var(--font-merri), serif;
+  font-size: 21px;
+  line-height: 1.32;
+  margin-bottom: 16px;
+}
+
+.bookText {
+  font-family: var(--font-merri), serif;
+  font-size: 12.5px;
+  line-height: 1.8;
+  margin: 0;
+  color: #4a453d;
+  text-align: justify;
+}
+
+.bookMeta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 24px;
+  font-size: 11.5px;
+  color: #8a8378;
+}
+
+.progressTrack {
+  height: 4px;
+  border-radius: 999px;
+  background: #e3dccd;
+  margin-top: 10px;
+  overflow: hidden;
+}
+
+.progressFill {
+  width: 45%;
+  height: 100%;
+  background: #a52834;
+}
+
+@media (max-width: 980px) {
+  .section {
+    grid-template-columns: 1fr;
+  }
+}
