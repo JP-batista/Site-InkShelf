@@ -1,0 +1,212 @@
+.page {
+  /* Altura da barra de navegação — o drawer (DocsNav) e a sidebar se ancoram nela. */
+  --docs-nav-h: 74px;
+
+  position: relative;
+  min-height: 100vh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+/* ===== Layout ===== */
+
+.layout {
+  display: grid;
+  grid-template-columns: 280px minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: clamp(28px, 4vw, 48px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 110px);
+}
+
+/* ===== Sidebar ===== */
+
+.sidebar {
+  position: sticky;
+  top: calc(var(--docs-nav-h) + 22px);
+  align-self: start;
+  max-height: calc(100vh - var(--docs-nav-h) - 46px);
+  overflow-y: auto;
+  padding-right: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--surface2) transparent;
+}
+
+/* ===== Conteúdo markdown ===== */
+
+.content {
+  min-width: 0;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.content h1 {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  font-weight: 400;
+  font-size: clamp(34px, 4.4vw, 52px);
+  line-height: 1.03;
+  color: var(--text);
+  margin: 0 0 18px;
+}
+
+.content h2 {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  font-weight: 400;
+  font-size: 26px;
+  color: var(--text);
+  margin: 40px 0 12px;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
+}
+
+.content h1 + h2,
+.content h2:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.content h3 {
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 28px 0 8px;
+}
+
+.content h4 {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--text);
+  margin: 22px 0 6px;
+}
+
+.content p {
+  margin: 0 0 14px;
+}
+
+.content strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.content a {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.content a:hover {
+  border-bottom-color: var(--accent);
+}
+
+.content ul,
+.content ol {
+  margin: 0 0 14px;
+  padding-left: 22px;
+}
+
+.content li {
+  margin: 5px 0;
+}
+
+.content li::marker {
+  color: var(--accent);
+}
+
+.content code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 13px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 2px 6px;
+  color: var(--text);
+}
+
+.content pre {
+  background: var(--bg2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  overflow-x: auto;
+  margin: 0 0 16px;
+}
+
+.content pre code {
+  background: none;
+  border: none;
+  padding: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.content blockquote {
+  margin: 0 0 14px;
+  padding: 10px 18px;
+  border-left: 3px solid var(--accent);
+  background: var(--surface);
+  border-radius: 0 10px 10px 0;
+}
+
+.content blockquote p:last-child {
+  margin-bottom: 0;
+}
+
+.content hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 32px 0;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: 0 0 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.content table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.content th {
+  text-align: left;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+  background: var(--surface);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line2);
+}
+
+.content td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.content tr:last-child td {
+  border-bottom: none;
+}
+
+/* ===== Responsivo ===== */
+
+@media (max-width: 900px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  /* No mobile a árvore vive no drawer aberto pelo hambúrguer da nav. */
+  .sidebar {
+    display: none;
+  }
+}

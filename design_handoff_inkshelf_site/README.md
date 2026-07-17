@@ -130,7 +130,7 @@ Página separada, mesmo visual dark (tema Vermelho fixo, sem troca de tema). Ver
 - **Cabeçalho**: kicker "Política de Privacidade", H1 "Sua leitura fica com você", parágrafo introdutório e pill "Última atualização: 06/07/2026".
 - **Bloco "Em resumo"** (card destacado): 3 bullets com check — funciona 100% local; sem conta/login/anúncios; arquivos nunca enviados/compartilhados.
 - **10 seções numeradas** (01–10), separadas por borda `--line`: Coleta de dados · Acesso a arquivos do dispositivo · Armazenamento local (com lista: progresso, favoritos, configurações, cache de capas/metadados) · Compartilhamento de dados · Anúncios e serviços de terceiros · Segurança · Retenção e exclusão · Crianças · Alterações · Contato.
-- **Contato** (card com gradiente): Desenvolvedor **João Pedro Batista Araújo**, e-mail **jpedro204jp@gmail.com** (link `mailto:`).
+- **Contato** (card com gradiente): Desenvolvedor **João Pedro Batista Araújo**, e-mail **inkshelfapp@gmail.com** (link `mailto:`).
 - **Footer** com wordmark e tagline de formatos.
 - Nota de conteúdo: os formatos citados incluem CBZ, CBR, ZIP, RAR, PDF e EPUB (o texto-fonte original mencionava só CBZ/CBR/PDF — foi corrigido para bater com o app).
 

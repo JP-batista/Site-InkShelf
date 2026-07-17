@@ -246,10 +246,10 @@ export default function Privacidade() {
                 <div className={styles.contactInfo}>
                   <div className={styles.contactLabel}>E-mail</div>
                   <a
-                    href="mailto:jpedro204jp@gmail.com"
+                    href="mailto:inkshelfapp@gmail.com"
                     className={styles.contactValue}
                   >
-                    jpedro204jp@gmail.com
+                    inkshelfapp@gmail.com
                   </a>
                 </div>
               </div>

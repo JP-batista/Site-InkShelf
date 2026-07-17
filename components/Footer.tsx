@@ -16,6 +16,7 @@ export function Footer() {
         <a href="#leitor">Leitor</a>
         <a href="#temas">Temas</a>
         <a href="#faq">FAQ</a>
+        <Link href="/docs">Documentação</Link>
         <Link href="/privacidade">Privacidade</Link>
       </div>
       <div className={styles.tagline}>

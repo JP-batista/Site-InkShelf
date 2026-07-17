@@ -1,0 +1,47 @@
+.treeList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.treeList[data-depth="1"],
+.treeList[data-depth="2"] {
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+  margin-left: 4px;
+}
+
+.treeGroup {
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 22px 0 8px;
+  font-weight: 600;
+}
+
+.treeList[data-depth="0"] > li:first-child .treeGroup {
+  margin-top: 0;
+}
+
+.treeLink {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 8px;
+  margin: 1px 0;
+}
+
+.treeLink:hover {
+  color: var(--text);
+  background: var(--surface);
+}
+
+.treeLinkActive {
+  color: var(--accent);
+  background: var(--accent-soft);
+  font-weight: 500;
+}
