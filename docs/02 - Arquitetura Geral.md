@@ -9,18 +9,18 @@ Mapa de alto nível de como o InkShelf é construído. Detalhes de cada subsiste
 ## Fluxo de dados da biblioteca
 
 ```
-SAF (Storage Access Framework)
-    └─> LibraryScanner       — percorre a pasta raiz recursivamente via URI,
-    │                          produz listas de pastas e arquivos
-    └─> SyncEngine           — compara o resultado do scan com o Room atual,
-    │                          preservando favoritos, progresso e capas existentes
-    └─> LibraryRepository    — ponto único de leitura/escrita: banco, configurações,
-    │                          estatísticas
-    └─> ViewModels           — expõem StateFlow/Flow
-    └─> Telas Compose
+SAF (Storage Access Framework)         Servidor Komga/Kavita (opcional, N fontes)
+    └─> LibraryScanner                     └─> KomgaScanner / KavitaScanner
+              └──────────────┬──────────────────┘
+                             └─> SyncEngine       — compara o resultado do scan com o Room atual,
+                             │                      preservando favoritos, progresso e capas existentes
+                             └─> LibraryRepository — ponto único de leitura/escrita: banco, configurações,
+                             │                      estatísticas
+                             └─> ViewModels        — expõem StateFlow/Flow
+                             └─> Telas Compose
 ```
 
-A biblioteca nunca é reconstruída do zero a cada varredura — o `SyncEngine` faz um diff entre o que já existe no banco e o que o scanner encontrou agora, para que estado do usuário (lido, favorito, oculto, capa customizada) sobreviva a um rescan.
+A biblioteca nunca é reconstruída do zero a cada varredura — o `SyncEngine` faz um diff entre o que já existe no banco e o que o scanner encontrou agora, para que estado do usuário (lido, favorito, oculto, capa customizada) sobreviva a um rescan. Fontes remotas somam progresso/favoritos bidirecionais com o servidor (ver [Fontes Remotas](biblioteca/Fontes%20Remotas.md)), mas continuam usando o mesmo `SyncEngine`/Room — não é um pipeline paralelo de verdade a partir daí.
 
 ## Pipeline de leitura
 
@@ -43,8 +43,11 @@ EPUB não passa pelo `PageExtractor`: é extraído por `EpubExtractor` e renderi
 | `data/repository` | `LibraryRepository` — ponto de acesso central a todas as operações de dados e configurações |
 | `data/scanner` | Varredura SAF recursiva (`LibraryScanner`) e sincronização com o Room (`SyncEngine`) |
 | `data/reader` | Extração, renderização e cache de páginas (`PageExtractor`, `ReaderCacheStore`) |
-| `data/cover` | Geração e cache de miniaturas de capa a partir da primeira página |
+| `data/cover` | Geração e cache de miniaturas de capa a partir da primeira página (local) ou da API (remoto) |
 | `data/epub` | Extração e parsing de EPUB (`EpubExtractor`) |
+| `data/remote` | Infraestrutura genérica de fontes remotas — `RemoteSourceRepository`, `RemoteCredentialStore` (credencial cifrada via Keystore), `RemoteNetworkGate` |
+| `data/komga` | Cliente, scanner e sync de progresso/favoritos com servidores Komga |
+| `data/kavita` | Cliente, scanner e sync de progresso/favoritos com servidores Kavita |
 | `data/metadata` | Leitura de `ComicInfo.xml` de arquivos compactados |
 | `data/notifications` | Workers do WorkManager para lembretes de leitura |
 | `data/export` | Exportação de página do leitor como imagem |
@@ -66,8 +69,9 @@ Detalhes de entidades, relações e migrações estão em [arquitetura/Banco de 
 ## Decisões notáveis
 
 - **Repositório único (\"god object\").** `LibraryRepository` concentra leitura/escrita de banco, configurações e estatísticas. Simplifica o acesso a dados a partir de qualquer ViewModel, ao custo de um arquivo central que cresce com cada funcionalidade nova.
-- **IDs derivados de URI, não sequenciais.** Pastas e arquivos são identificados por SAF document IDs (strings derivadas da URI), não por inteiros autoincrementados. A pasta raiz da biblioteca usa o literal `"root"` como `parentId`.
-- **Vínculos relacionais apenas lógicos.** O schema não declara `@ForeignKey` nem `@Index` — relações entre `folders`, `files` e demais tabelas são mantidas por convenção de código, não impostas pelo banco.
+- **IDs derivados de URI, não sequenciais (local).** Pastas e arquivos locais são identificados por SAF document IDs (strings derivadas da URI), não por inteiros autoincrementados. A pasta raiz da biblioteca usa o literal `"root"` como `parentId`. Itens remotos usam IDs construídos pelo scanner do provedor a partir dos IDs numéricos do servidor (ver [Fontes Remotas](biblioteca/Fontes%20Remotas.md)).
+- **Vínculos relacionais sem `@ForeignKey`, mas com `@Index`.** O schema não declara chaves estrangeiras — relações entre `folders`, `files` e demais tabelas são mantidas por convenção de código, não impostas pelo banco — mas há índices declarados nos caminhos de consulta mais quentes (navegação por pasta, favoritos, itens em progresso, fonte/biblioteca remota).
+- **Kavita e Komga são implementações paralelas, não compartilhadas.** Cada um tem seu próprio cliente HTTP, scanner e regras de merge, propositalmente — evita acoplar dois provedores com modelos de dados diferentes atrás de uma abstração prematura.
 
 ## Stack e dependências principais
 

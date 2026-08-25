@@ -6,6 +6,10 @@ Nota honesta antes de começar: o InkShelf não tem uma máquina de estados form
 
 `ScanState` é um singleton com um único `StateFlow<Boolean>` (`isScanning`), lido por qualquer tela que precise saber se uma varredura está rodando no momento (ver [Scanner](../biblioteca/Scanner.md)) e escrito no início/fim de cada varredura. Não há estados intermediários (ex.: "varrendo pasta X de Y") — é binário: escaneando ou não.
 
+## Sincronização remota: dois flags de app inteiro, não por tela
+
+Fontes remotas (Komga/Kavita, ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md)) têm dois estados globais próprios, independentes do `ScanState` local: `RemoteSyncState` (quais `sourceId` têm uma sincronização em andamento no momento — mostrado como spinner no card daquela fonte) e `RemoteAvailabilityState` (mapa `sourceId -> Boolean`, alimentado por um poll a cada 30s enquanto a tela de Configurações de Biblioteca está visível, puramente informativo pro "led" de disponibilidade — nunca afeta se uma sync ou download prossegue). Nenhum dos dois é hierárquico; ambos são mapas simples atualizados por chave.
+
 ## Sessão de leitura: o caso mais próximo de uma máquina de estados real
 
 Embora não seja uma classe `sealed`, o ciclo de vida de uma sessão de leitura segue uma progressão clara, com estado guardado em campos privados do ViewModel do leitor:

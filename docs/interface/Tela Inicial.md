@@ -24,3 +24,7 @@ Abaixo do carrossel, uma sequência de seções, cada uma opcional:
 ## Personalização
 
 Cada seção pode ser reordenada (mover para cima/para baixo) e mostrada ou ocultada individualmente, com uma ação para restaurar a ordem e visibilidade padrão de uma vez. Essa configuração fica salva e persiste entre sessões.
+
+## Sem nenhuma fonte configurada
+
+Se nenhuma pasta local nem fonte remota foi adicionada ainda, o estado vazio da Início abre o mesmo diálogo unificado "Adicionar pasta" (local, Komga ou Kavita) usado em Configurações e no onboarding — ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md).

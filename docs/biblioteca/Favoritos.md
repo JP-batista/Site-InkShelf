@@ -26,6 +26,10 @@ O menu de contexto em Favoritos tem as mesmas ações centrais da Biblioteca (ma
 - Marcar uma pasta como lida/não lida marca todos os arquivos-folha dentro dela, em qualquer profundidade.
 - Ocultar uma pasta a oculta recursivamente, subárvore inteira incluída.
 
+## Sincronização com servidor remoto
+
+Favoritar/desfavoritar um item Komga/Kavita **um de cada vez** sincroniza nos dois sentidos com o servidor, via uma Reading List chamada "Favoritos" (nenhum dos dois provedores tem favoritos nativos por item — ver [Fontes Remotas](Fontes%20Remotas.md#favoritos-bidirecionais)). Uma pasta favoritada em massa (cascateando pra dezenas/centenas de arquivos de uma vez) segue sincronizando normalmente — diferente da ação de marcar como lido/não lido, favoritar em massa não gera uma requisição por item, então não teve o mesmo motivo pra ser cortado do servidor.
+
 ## Modos de visualização
 
 Mesmos modos disponíveis na Biblioteca (Grade/Lista), com a mesma configuração de colunas.

@@ -15,12 +15,18 @@ As entidades persistidas em Room que sustentam a biblioteca, o leitor e as confi
 | `ReadingSessionEntity` | `reading_sessions` | Uma sessão de leitura individual (início, fim, páginas) |
 | `BookmarkEntity` | `bookmarks` | Um marcador de página dentro de um arquivo |
 | `ChapterPaginationCacheEntity` | `chapter_pagination_cache` | Contagem de páginas já calculada para um capítulo de EPUB, sob uma combinação específica de zoom de texto e dimensões de tela |
+| `RemoteSourceEntity` | `remote_sources` | Um servidor Komga/Kavita conectado — tipo, URL. A credencial não fica aqui (cifrada à parte, ver abaixo) |
+| `RemoteLibraryEntity` | `remote_libraries` | Uma biblioteca selecionada dentro de uma fonte remota, com suas próprias opções (organização, modo de raiz, capas HQ) |
+
+Ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md) para o modelo completo de fontes remotas.
 
 ## Identificadores
 
 `FolderEntity` e `FileEntity` usam como chave primária uma string derivada do document ID do SAF (Base64 do ID do documento), não um inteiro sequencial — o identificador de um item na biblioteca é, na prática, uma codificação da sua própria localização no sistema de arquivos. A pasta raiz da árvore usa o literal `"root"` como `parentId`.
 
 Entidades sem relação direta com um arquivo específico do SAF (`ReadingHistoryEntity`, `ReadingSessionEntity`, `ChapterPaginationCacheEntity`) usam `Long` autoincrementado, por não terem um identificador natural próprio. `BookmarkEntity` usa chave composta (`fileId`, `pageIndex`), já que a combinação das duas é naturalmente única — no máximo um marcador por página de um arquivo.
+
+Arquivos/pastas que vêm de uma fonte remota **continuam usando `FileEntity`/`FolderEntity`** — não há entidade separada por provedor. O que muda são campos extras, todos `null` para um item local: `remoteSourceId`/`remoteLibraryId` (qual fonte/biblioteca é dona do item), `komgaBookId` (Komga) ou `remoteItemId`/`remoteVolumeId`/`remoteSeriesId` (Kavita — capítulo/volume/série, os IDs que a própria API de progresso do Kavita exige no corpo da requisição), e `localProgressUpdatedAt` (carimbo de última mudança local de progresso — usado pelo merge de sync pra decidir se uma proteção "progresso local nunca regride" ainda vale ou se o servidor já pode ser tratado como fonte da verdade). `RemoteLibraryEntity` usa chave composta (`sourceId`, `remoteLibraryId`).
 
 ## Relações são lógicas, não impostas pelo schema
 
@@ -31,6 +37,10 @@ Isso não significa ausência de índices: as colunas mais consultadas (`folderI
 ## Configurações como linhas, não colunas
 
 Preferências do usuário não viram uma coluna nova a cada funcionalidade — são todas linhas de `key`/`value` na tabela `settings`. As chaves e os valores padrão de cada uma vivem como constantes no `companion object` do repositório central (ver [02 - Arquitetura Geral](../02%20-%20Arquitetura%20Geral.md)).
+
+## Credencial remota não é uma coluna de tabela
+
+A credencial de uma fonte remota (senha, API key, Auth Key) não fica em `remote_sources` nem em nenhuma outra tabela do Room — fica cifrada (AES/GCM) num `SharedPreferences` separado, com a chave de criptografia por `sourceId` mantida no Android Keystore, nunca em texto plano e nunca exportável junto de um dump do banco.
 
 ## Cache de paginação do EPUB é sensível ao viewport
 

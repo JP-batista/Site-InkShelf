@@ -2,7 +2,7 @@
 
 Como o InkShelf descobre o que existe numa pasta raiz e mantém a biblioteca em Room sincronizada com o que está no armazenamento, sem perder o estado que o usuário já acumulou (favoritos, progresso, capas escolhidas).
 
-O trabalho é dividido em duas etapas com responsabilidades bem separadas: `LibraryScanner` só lê o sistema de arquivos; `SyncEngine` decide o que fazer com o resultado.
+O trabalho é dividido em duas etapas com responsabilidades bem separadas: `LibraryScanner` só lê o sistema de arquivos; `SyncEngine` decide o que fazer com o resultado. Este documento cobre a varredura local (SAF). Para bibliotecas remotas (Komga/Kavita) — que têm seu próprio scanner por provedor, mas seguem a mesma filosofia de preservar estado do usuário no merge — ver [Fontes Remotas](Fontes%20Remotas.md#sincronização).
 
 ## LibraryScanner — travessia
 
@@ -30,3 +30,7 @@ Quando existem múltiplas pastas raiz (ver [Biblioteca](Biblioteca.md)), um resc
 
 - **Ao adicionar uma pasta raiz** pela primeira vez, dispara uma varredura inicial daquela pasta.
 - **Rescan manual**, acionado pelo usuário na Biblioteca ou nas configurações de Biblioteca — reprocessa todas as pastas raiz atuais.
+
+## Bibliotecas remotas grandes rodam em 1º plano
+
+Uma sincronização de fonte remota (adicionar, anexar biblioteca nova, ou mudar opções de uma biblioteca já existente) roda num serviço em 1º plano (`KomgaSyncService`/`KavitaSyncService`), com notificação de progresso — necessário porque uma biblioteca remota grande pode levar minutos, tempo demais pra confiar só numa corrotina presa à tela. Ver [Fontes Remotas](Fontes%20Remotas.md#sincronização) para os detalhes de scanner/merge por provedor.

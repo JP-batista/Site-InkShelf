@@ -24,6 +24,8 @@ A lista é ordenada alfabeticamente por nome, não por qual arquivo foi lido mai
 
 Um subconjunto das ações do menu de contexto da Biblioteca: marcar como lido/não lido, favoritar/desfavoritar, ocultar/mostrar, atualizar capa. Marcar como não lido aqui também zera o progresso de página do arquivo.
 
+Progresso de leitura de itens Komga/Kavita sincroniza nos dois sentidos com o servidor conforme a leitura acontece (ver [Fontes Remotas](Fontes%20Remotas.md#progresso-de-leitura-bidirecional)). A ação de seleção múltipla ("marcar vários como lido/não lido" nesta tela) é uma exceção: fica só local, não sincroniza com o servidor — mesma decisão aplicada a qualquer ação em massa em qualquer tela do app.
+
 ## Modos de visualização
 
 Mesmos modos disponíveis na Biblioteca (Grade/Lista), com a mesma configuração de colunas.

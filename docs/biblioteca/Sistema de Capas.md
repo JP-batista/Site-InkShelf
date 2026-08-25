@@ -4,7 +4,9 @@ Como o InkShelf gera, armazena e prioriza o carregamento das miniaturas de capa 
 
 ## Extração
 
-A capa de um arquivo é sempre a primeira página/imagem dele, obtida sem precisar abrir o leitor completo:
+A extração abaixo vale pra arquivos **locais**. Itens Komga/Kavita não são extraídos — a capa vem pronta da API do servidor: `ensureKomgaCover` busca a miniatura do livro (ou a página em resolução cheia, se `hqCovers` estiver ligado naquela biblioteca) e `ensureKavitaCover` usa `GET /api/Image/chapter-cover`. Precisa de rede na primeira busca de cada item; depois de baixada, a capa cai no mesmo cache em disco descrito abaixo — sem diferença de tratamento a partir daí. Ver [Fontes Remotas](Fontes%20Remotas.md#capas).
+
+A capa de um arquivo local é sempre a primeira página/imagem dele, obtida sem precisar abrir o leitor completo:
 
 - **CBZ/ZIP**: primeira imagem do arquivo, em ordem natural de nome (`Página 2` vem antes de `Página 10`).
 - **CBR (RAR4) e RAR5**: mesmo princípio, com o motor de extração correspondente a cada variante do formato.

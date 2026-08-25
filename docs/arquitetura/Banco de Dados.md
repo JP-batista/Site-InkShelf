@@ -8,7 +8,7 @@ O nome padrão do arquivo é `inkshelf.db`. A classe do banco aceita um nome de 
 
 ## Versionamento e migrações
 
-O banco está na versão **14**, evoluído por uma cadeia de migrações incrementais desde a versão 2 — cada uma aplicando só a mudança de schema necessária (`ALTER TABLE`, criação de tabela nova, criação de índice), preservando os dados já existentes. Não há fallback destrutivo configurado: se uma migração não puder ser aplicada, a abertura do banco falha com uma exceção em vez de apagar e recriar o banco do zero.
+O banco está na versão **24** (consulte `InkShelfDatabase.kt`, `version = `, pro número exato caso este documento fique defasado de novo), evoluído por uma cadeia de migrações incrementais desde a versão 2 — cada uma aplicando só a mudança de schema necessária (`ALTER TABLE`, criação de tabela nova, criação de índice), preservando os dados já existentes. Não há fallback destrutivo configurado: se uma migração não puder ser aplicada, a abertura do banco falha com uma exceção em vez de apagar e recriar o banco do zero.
 
 Uma seleção de mudanças relevantes ao longo do histórico:
 
@@ -24,6 +24,15 @@ Uma seleção de mudanças relevantes ao longo do histórico:
 | 9 → 10 | Criação de `bookmarks` |
 | 10 → 11 | Rótulo opcional em `bookmarks` |
 | 11 → 12 | Índices de performance em `files` e `folders` (ver [Modelo de Dados](Modelo%20de%20Dados.md#relações-são-lógicas-não-impostas-pelo-schema)) — sem eles, cada navegação de pasta ou listagem de favoritos/em-progresso varria a tabela inteira |
+| 14 → 15 | Colunas `komgaBookId`/`komgaLibraryId`/`komgaSeriesId` — chegada do Komga |
+| 16 → 17 | Criação de `remote_sources`/`remote_libraries` — schema genérico de fonte remota, preparando a chegada do Kavita ao lado do Komga |
+| 17 → 18 | `remoteSourceId`/`remoteItemId` em `files`/`folders` — primeiro uso real das tabelas genéricas, pelo `KavitaScanner` |
+| 18 → 19 | Organização por fonte (Pastas vs Séries) e `remoteLibraryId` em `folders` |
+| 19 → 20 | Migração do Komga pra fonte remota genérica (múltiplos servidores Komga simultâneos, igual o Kavita já suportava) |
+| 20 → 21 | Organização/modo de raiz/capas HQ migram de por-servidor pra **por-biblioteca** em `remote_libraries`; `remoteLibraryId` em `files` |
+| 21 → 22 | `localRootUri` em `files` (pasta local de origem) e `rootPath` em `remote_libraries` — mais informações nos cards de Configurações |
+| 22 → 23 | `remoteVolumeId`/`remoteSeriesId` em `files` — os 4 IDs que a API de progresso do Kavita exige, junto de `remoteItemId`/`remoteLibraryId` já existentes |
+| 23 → 24 | `localProgressUpdatedAt` em `files` — janela de graça do merge de sync remoto (protege progresso local recém-feito, mas deixa o servidor vencer um reset explícito depois de alguns minutos) |
 
 ## Migrações registradas por código, não geradas
 

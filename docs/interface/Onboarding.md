@@ -4,12 +4,12 @@ Fluxo de primeiro uso, em passos sequenciais, que já aplica a filosofia de opt-
 
 ## Sequência de passos
 
-1. **Boas-vindas** — tagline do app ("Sua biblioteca, do seu jeito") e reforço de que quadrinhos, mangás, PDFs e EPUBs ficam 100% locais no aparelho.
-2. **Destaques** — três cartões resumindo leitor imersivo, suporte a vários formatos, e favoritos/progresso; reforça de novo que a biblioteca é 100% local, nada sai do aparelho.
+1. **Boas-vindas** — tagline do app ("Sua biblioteca, do seu jeito") e reforço de que o uso local (pasta no aparelho) não exige conta nem cadastro.
+2. **Destaques** — três cartões resumindo leitor imersivo, suporte a vários formatos, e favoritos/progresso; reforça de novo o funcionamento local por padrão.
 3. **Modo de navegação** — escolha entre abrir o app na Tela Inicial (padrão) ou ir direto para a Biblioteca.
 4. **Aparência** — escolha entre tema claro ou escuro (a cor de destaque, entre 8 opções, fica para depois, em Configurações).
 5. **Recursos** — três opt-ins apresentados lado a lado: Notificações, Estatísticas e Histórico, cada um com descrição curta do que ativa.
-6. **Pasta raiz** — seleção da pasta que vai ser escaneada, com a explicação de que o app acessa a pasta diretamente no aparelho, sem copiar ou enviar nada para fora dele. É possível pular esse passo e adicionar a pasta depois.
+6. **Pasta raiz** — abre o mesmo diálogo unificado "Adicionar pasta" usado em Configurações (ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md)): pasta local (acessada diretamente no aparelho, sem copiar ou enviar nada pra fora dele) **ou**, opcionalmente, conectar um servidor Komga/Kavita já aqui no primeiro uso. É possível pular esse passo e adicionar uma fonte depois.
 
 ## Navegação dentro do fluxo
 

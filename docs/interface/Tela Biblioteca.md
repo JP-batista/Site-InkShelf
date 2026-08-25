@@ -24,7 +24,7 @@ Três estados visuais distintos, dependendo do que está acontecendo:
 
 Dois estados vazios diferentes, com mensagens diferentes:
 
-- **Nenhuma pasta raiz configurada**: convida o usuário a adicionar uma pasta, com um botão de ação direto para isso.
+- **Nenhuma pasta raiz configurada**: convida o usuário a adicionar uma fonte, com um botão que abre o diálogo unificado "Adicionar pasta" — pasta local, servidor Komga ou servidor Kavita (ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md)).
 - **Pasta ou filtro sem resultados**: se a pasta atual está genuinamente vazia, uma mensagem; se o filtro ativo é que não encontrou nada (mas a pasta tem conteúdo), a mensagem menciona o nome do filtro especificamente, deixando claro que o problema é o filtro, não a pasta.
 
 ## Menu de contexto
