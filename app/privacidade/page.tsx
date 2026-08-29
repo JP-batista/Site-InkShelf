@@ -164,7 +164,7 @@ export default function Privacidade() {
         </p>
         <div className={styles.updatePill}>
           <span className={styles.pillDot} />
-          Última atualização: 26/08/2026
+          Última atualização: 29/08/2026
         </div>
 
         <div className={styles.summaryCard}>
