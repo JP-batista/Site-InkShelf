@@ -113,6 +113,19 @@
   font-weight: 500;
 }
 
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--faint);
+  max-width: 480px;
+  margin-top: 14px;
+}
+
+.hint strong {
+  color: var(--muted);
+  font-weight: 600;
+}
+
 .formats {
   display: flex;
   flex-wrap: wrap;

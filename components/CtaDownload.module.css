@@ -66,3 +66,16 @@
   font-size: 19px;
   font-weight: 700;
 }
+
+.hint {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--faint);
+  max-width: 440px;
+  margin: 18px auto 0;
+}
+
+.hint strong {
+  color: var(--muted);
+  font-weight: 600;
+}

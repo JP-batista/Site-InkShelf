@@ -9,18 +9,37 @@ export function CtaDownload() {
           Sua biblioteca merece um leitor de verdade
         </h2>
         <p className={styles.sub}>
-          O InkShelf chega em breve ao Google Play. Sem cadastro, sem nuvem
-          obrigatória — só você e o que você já tem.
+          O InkShelf está em teste fechado na Google Play. Sem cadastro, sem
+          nuvem obrigatória — só você e o que você já tem. Peça para entrar no
+          teste e receba o acesso por e-mail.
         </p>
-        <a href="#top" className={styles.button}>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M3.6 2.2a1 1 0 0 0-.5.87v17.86a1 1 0 0 0 .5.87l10.2-9.8zM15 11.2 5.9 2.5l10.8 6.2zM17.6 13 21 11a1.2 1.2 0 0 0 0-2l-3.4-2-3 2.9zM15 12.8l1.7 1.7-10.8 6.2z" />
+        <a
+          href="mailto:inkshelfapp@gmail.com?subject=Quero%20participar%20do%20teste%20do%20InkShelf%20na%20Play%20Store&body=Ol%C3%A1!%20Gostaria%20de%20participar%20do%20teste%20fechado%20do%20InkShelf%20na%20Google%20Play.%0A%0AMeu%20e-mail%20do%20Google%20(Gmail)%20%C3%A9%3A%20"
+          className={styles.button}
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          >
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
           </svg>
           <span className={styles.buttonLabel}>
-            <span className={styles.buttonSmall}>Em breve no</span>
-            <span className={styles.buttonBig}>Google Play</span>
+            <span className={styles.buttonSmall}>Entrar no teste</span>
+            <span className={styles.buttonBig}>Google Play (Beta)</span>
           </span>
         </a>
+        <p className={styles.hint}>
+          O botão abre um e-mail pronto para <strong>inkshelfapp@gmail.com</strong>.
+          Se preferir enviar manualmente, informe o e-mail que deseja usar no
+          teste e diga que gostaria de participar do teste do InkShelf.
+        </p>
       </div>
     </section>
   );
