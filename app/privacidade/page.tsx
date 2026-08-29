@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Política de Privacidade — InkShelf",
   description:
-    "Como o InkShelf trata as informações do usuário: funcionamento 100% local, sem conta, sem anúncios e sem envio de arquivos a servidores.",
+    "Como o InkShelf trata as informações do usuário: funcionamento local por padrão, sincronização remota opcional, sem anúncios e sem venda de dados.",
 };
 
 const SECTIONS: {
@@ -19,7 +19,7 @@ const SECTIONS: {
   {
     num: "01",
     title: "Coleta de dados",
-    body: "O InkShelf não exige criação de conta e não possui login próprio. O aplicativo foi desenvolvido para funcionar localmente no dispositivo do usuário. Os arquivos selecionados pelo usuário são utilizados apenas para permitir a organização da biblioteca e a leitura do conteúdo dentro do próprio app.",
+    body: "O InkShelf não exige criação de conta e não possui login próprio. Boa parte do funcionamento do aplicativo é local: os arquivos selecionados pelo usuário são utilizados apenas para organizar a biblioteca e permitir a leitura dentro do próprio app. Para quem optar por conectar uma biblioteca remota (ver seção 03), algumas informações passam a trafegar entre o dispositivo do usuário e o servidor escolhido por ele — nunca com o InkShelf ou com terceiros.",
   },
   {
     num: "02",
@@ -28,6 +28,18 @@ const SECTIONS: {
   },
   {
     num: "03",
+    title: "Conexão com servidores remotos (opcional)",
+    body: "O InkShelf permite, de forma totalmente opcional, conectar bibliotecas hospedadas em servidores Komga ou Kavita — em geral, servidores próprios (self-hosted) configurados e controlados pelo próprio usuário. Essa função só é ativada se o usuário decidir usá-la. Ao conectar um servidor remoto:",
+    list: [
+      "As credenciais informadas (usuário e senha, ou chave de API) são armazenadas de forma criptografada no dispositivo, usando os recursos de segurança do próprio Android;",
+      "Essas credenciais são enviadas ao servidor escolhido pelo usuário, exclusivamente para autenticação;",
+      "O aplicativo baixa do servidor informações da biblioteca (títulos, capas e arquivos), conforme solicitado pelo usuário;",
+      "O progresso de leitura e os favoritos podem ser sincronizados de volta com esse mesmo servidor, para manter a experiência consistente entre dispositivos.",
+    ],
+    after: "O InkShelf não opera nenhum servidor próprio, não tem acesso a esses dados e não os recebe em nenhum momento — toda a comunicação acontece diretamente entre o dispositivo do usuário e o servidor que ele mesmo escolheu e configurou. A segurança do servidor conectado, incluindo o uso de conexões criptografadas (HTTPS) quando disponíveis, é de responsabilidade do usuário.",
+  },
+  {
+    num: "04",
     title: "Armazenamento local",
     body: "O InkShelf pode armazenar localmente informações como:",
     list: [
@@ -39,32 +51,32 @@ const SECTIONS: {
     after: "Essas informações permanecem no dispositivo do usuário.",
   },
   {
-    num: "04",
+    num: "05",
     title: "Compartilhamento de dados",
-    body: "O InkShelf não vende os dados do usuário. O InkShelf não compartilha arquivos da biblioteca do usuário com terceiros, exceto se isso vier a ser necessário por integração opcional claramente informada em versões futuras.",
+    body: "O InkShelf não vende os dados do usuário. Fora da conexão opcional com um servidor remoto escolhido pelo próprio usuário (ver seção 03), o InkShelf não compartilha arquivos ou informações da biblioteca com terceiros.",
   },
   {
-    num: "05",
+    num: "06",
     title: "Anúncios e serviços de terceiros",
     body: "Atualmente, o InkShelf não exibe anúncios e não utiliza serviços de terceiros para publicidade.",
   },
   {
-    num: "06",
-    title: "Segurança",
-    body: "O desenvolvedor adota medidas razoáveis para reduzir riscos de acesso não autorizado às informações tratadas pelo aplicativo. No entanto, nenhum método de armazenamento ou transmissão é totalmente isento de riscos.",
-  },
-  {
     num: "07",
-    title: "Retenção e exclusão de dados",
-    body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android.",
+    title: "Segurança",
+    body: "O desenvolvedor adota medidas razoáveis para reduzir riscos de acesso não autorizado às informações tratadas pelo aplicativo, incluindo o uso de criptografia para credenciais salvas no dispositivo. No entanto, nenhum método de armazenamento ou transmissão é totalmente isento de riscos.",
   },
   {
     num: "08",
+    title: "Retenção e exclusão de dados",
+    body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android. Credenciais de servidores remotos são removidas do dispositivo quando o usuário desconecta a respectiva biblioteca.",
+  },
+  {
+    num: "09",
     title: "Crianças",
     body: "O InkShelf não é direcionado especificamente a crianças e não coleta intencionalmente dados pessoais de crianças.",
   },
   {
-    num: "09",
+    num: "10",
     title: "Alterações nesta política",
     body: "Esta Política de Privacidade pode ser atualizada periodicamente. A versão mais recente estará sempre disponível nesta página.",
   },
@@ -72,14 +84,16 @@ const SECTIONS: {
 
 const RESUMO = [
   <>
-    Funciona <strong>100% localmente</strong> no seu dispositivo.
+    Funciona <strong>localmente</strong> no seu dispositivo — a sincronização
+    remota é <strong>100% opcional</strong>.
   </>,
   <>
-    Sem conta, sem login e <strong>sem anúncios</strong>.
+    Sem conta própria, sem login obrigatório e <strong>sem anúncios</strong>.
   </>,
   <>
-    Seus arquivos <strong>nunca são enviados</strong> para servidores nem
-    compartilhados.
+    Seus arquivos só saem do dispositivo se você conectar, por escolha
+    própria, um servidor remoto — e, mesmo assim,{" "}
+    <strong>só trafegam com o servidor que você mesmo escolheu</strong>.
   </>,
 ];
 
@@ -141,14 +155,16 @@ export default function Privacidade() {
         <p className={styles.kicker}>Política de Privacidade</p>
         <h1 className={styles.title}>Sua leitura fica com você</h1>
         <p className={styles.intro}>
-          O InkShelf é um aplicativo de leitura e organização local de arquivos
-          digitais — como CBZ, CBR, ZIP, RAR, PDF e EPUB. Esta política
+          O InkShelf é um aplicativo de leitura e organização de arquivos
+          digitais — como CBZ, CBR, ZIP, RAR, PDF e EPUB — que funciona
+          localmente no dispositivo, com suporte opcional a sincronização com
+          um servidor remoto escolhido pelo próprio usuário. Esta política
           explica, em termos simples, como o app trata as informações do
           usuário.
         </p>
         <div className={styles.updatePill}>
           <span className={styles.pillDot} />
-          Última atualização: 06/07/2026
+          Última atualização: 26/08/2026
         </div>
 
         <div className={styles.summaryCard}>
@@ -197,7 +213,7 @@ export default function Privacidade() {
           <div className={styles.contactGlow} aria-hidden="true" />
           <div className={styles.contactInner}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNum}>10</span>Contato
+              <span className={styles.sectionNum}>11</span>Contato
             </h2>
             <p className={styles.contactIntro}>
               Em caso de dúvidas sobre esta Política de Privacidade, entre em
