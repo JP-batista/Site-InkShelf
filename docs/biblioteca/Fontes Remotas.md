@@ -64,10 +64,6 @@ Mesmo o toggle individual, que continua sincronizando, passa por `RemoteNetworkG
 
 Itens remotos podem ser baixados pra leitura offline; os arquivos baixados aparecem num hub próprio ("Downloads", em Configurações — visível só quando existe alguma fonte remota conectada) com a mesma lógica de favoritos/leitura das demais telas.
 
-## Remover uma biblioteca ou fonte
-
-Remover a última biblioteca selecionada de uma fonte remove a fonte inteira (credencial incluída). Remover uma biblioteca também apaga os arquivos/pastas locais correspondentes e os caches associados a eles, mas não afeta nada no servidor em si.
-
 ## Limitação conhecida: Bibliotecas Salvas
 
 Um snapshot (ver [Bibliotecas Salvas](../experimental/bibliotecas-salvas/Bibliotecas%20Salvas.md)) copia as tabelas `remote_sources`/`remote_libraries` junto com o resto do banco, mas isso é dado morto: a leitura de arquivos é desabilitada dentro de um snapshot, e a busca de capas ainda não cacheadas depende do app principal continuar com aquela fonte configurada (se a fonte for removida do app principal depois do snapshot, a capa correspondente simplesmente não carrega, sem erro visível).
