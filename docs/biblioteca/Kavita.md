@@ -25,10 +25,6 @@ Múltiplos servidores Kavita podem coexistir, cada um com sua própria credencia
 - `POST /api/Reader/progress` — progresso de leitura (ver abaixo).
 - `POST /api/ReadingList/lists`, `/create`, `/update-by-chapter`, `GET /items`, `POST /delete-item` — reading lists, usadas como substituto de favoritos (ver abaixo). Rota é `ReadingList` (PascalCase, sem hífen) — o controller não declara rota própria, herda o padrão default da API (`api/[controller]`), diferente de outros endpoints do Kavita que usam hífen.
 
-## Por que a contagem de itens pode diferir do Komga
-
-Uma mesma pasta de arquivos pode aparecer com contagens diferentes entre Komga e Kavita: o modelo de dados do Kavita permite que **um capítulo lógico agrupe múltiplos arquivos físicos** (`ChapterDto.Files`, ex. uma pasta de imagens soltas viram 1 capítulo). Isso não é um bug de contagem do InkShelf — é assim que o Kavita já modela o conteúdo dele. O download de um capítulo (`downloadChapterZip`) já trata isso corretamente, compactando todos os arquivos do capítulo juntos.
-
 ## Progresso de leitura
 
 `KavitaProgressSync` empurra progresso via `POST /api/Reader/progress`, que exige 4 IDs no corpo (`chapterId`/`volumeId`/`seriesId`/`libraryId` — por isso `FileEntity` guarda `remoteItemId`/`remoteVolumeId`/`remoteSeriesId`/`remoteLibraryId` pra item Kavita, populados de graça durante o scan). Diferente do Komga, o Kavita **não tem endpoint dedicado pra desmarcar como lido** — "marcar como não lido" reenvia o mesmo endpoint com `pageNum=0` (o servidor deriva "lido" de `pageNum >= total de páginas do capítulo`, sem campo `completed` separado).
