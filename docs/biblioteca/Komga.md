@@ -10,7 +10,7 @@ Basic Auth (usuário + senha) ou API key, à escolha do usuário no momento de c
 
 - **Organização** `FOLDERS`: espelha a estrutura real de pastas configurada no servidor Komga. `SERIES`: uma pasta por série (agrupamento lógico do Komga), arquivos soltos dentro — útil quando a organização de pastas do servidor não bate com a série real do conteúdo.
 - **Modo de raiz** `MERGE`: o conteúdo da biblioteca entra direto na raiz do acervo, junto com tudo mais. `LIBRARY_FOLDER`: entra dentro de uma pasta com o nome da biblioteca Komga.
-- **Capas HQ** (`hqCovers`, exclusivo do Komga): usa a página em resolução cheia como capa em vez da miniatura padrão do servidor — mais nítido, baixa mais dado por capa.
+- **Capas HQ** (`hqCovers`, exclusivo do Komga, **desligado por padrão**): usa a página em resolução cheia como capa em vez da miniatura padrão do servidor — mais nítido, mas baixa MBs por livro e decodifica uma página inteira só pra virar miniatura; numa biblioteca grande isso pesa na rede e na CPU durante a geração de capas (ver [Sistema de Capas](Sistema%20de%20Capas.md)).
 
 Múltiplos servidores Komga podem coexistir (cada um sua própria fonte, própria credencial); dentro de um mesmo servidor, cada biblioteca selecionada tem suas próprias opções.
 

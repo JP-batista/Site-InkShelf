@@ -1,0 +1,56 @@
+.section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(40px, 5vw, 60px) clamp(20px, 5vw, 72px) clamp(64px, 8vw, 100px);
+}
+
+.header {
+  max-width: 680px;
+  margin-bottom: 40px;
+}
+
+.title {
+  margin: 0 0 14px;
+}
+
+.sub {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--muted);
+  margin: 0;
+}
+
+.sub strong {
+  color: var(--text);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  max-width: 620px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 22px;
+}
+
+.cardTitle {
+  font-family: var(--font-bebas), sans-serif;
+  text-transform: uppercase;
+  font-weight: 400;
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+
+.cardText {
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0;
+}

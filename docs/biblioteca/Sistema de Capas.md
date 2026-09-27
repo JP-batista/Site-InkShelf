@@ -4,7 +4,7 @@ Como o InkShelf gera, armazena e prioriza o carregamento das miniaturas de capa 
 
 ## Extração
 
-A extração abaixo vale pra arquivos **locais**. Itens Komga/Kavita não são extraídos — a capa vem pronta da API do servidor: `ensureKomgaCover` busca a miniatura do livro (ou a página em resolução cheia, se `hqCovers` estiver ligado naquela biblioteca) e `ensureKavitaCover` usa `GET /api/Image/chapter-cover`. Precisa de rede na primeira busca de cada item; depois de baixada, a capa cai no mesmo cache em disco descrito abaixo — sem diferença de tratamento a partir daí. Ver [Fontes Remotas](Fontes%20Remotas.md#capas).
+A extração abaixo vale pra arquivos **locais**. Itens Komga/Kavita não são extraídos — a capa vem pronta da API do servidor: `ensureKomgaCover` busca a miniatura do livro (ou a página em resolução cheia, se "capas em alta qualidade" — `hqCovers`, desligado por padrão — estiver ligado naquela biblioteca) e `ensureKavitaCover` usa `GET /api/Image/chapter-cover`. Precisa de rede na primeira busca de cada item; depois de baixada, a capa cai no mesmo cache em disco descrito abaixo — sem diferença de tratamento a partir daí. Ver [Fontes Remotas](Fontes%20Remotas.md#capas).
 
 A capa de um arquivo local é sempre a primeira página/imagem dele, obtida sem precisar abrir o leitor completo:
 
@@ -27,7 +27,8 @@ Uma pasta não tem página própria para extrair capa, então sua miniatura vem 
 
 A extração de capa é um trabalho pesado (abrir um arquivo compactado, decodificar uma imagem) e a Biblioteca pode listar milhares de itens. Para não travar a rolagem nem duplicar trabalho:
 
-- Existe uma única fila de pedidos de capa compartilhada pelo app inteiro, consumida por um número fixo de workers em segundo plano (2 workers simultâneos) — não importa quantas telas estejam pedindo capas ao mesmo tempo, a concorrência total de extrações é sempre limitada.
+- Existe uma única fila de pedidos de capa compartilhada pelo app inteiro, consumida por um número fixo de workers em segundo plano (4 workers de I/O — rede e disco) — não importa quantas telas estejam pedindo capas ao mesmo tempo, a concorrência total é sempre limitada. A parte de CPU (decodificar, redimensionar, comprimir) roda num pool próprio de 2 threads em prioridade de background, separado do `Dispatchers.IO`, pra não disputar CPU de igual pra igual com a interface.
+- As gravações de `coverPath` em `files`/`folders` são acumuladas e aplicadas numa única transação a cada ~400 ms. Cada `UPDATE` isolado invalida a tabela inteira no Room e faz toda tela que observa a biblioteca reconsultar — em lote, uma rajada de capas vira uma invalidação. A tela Início ainda se protege do outro lado: seleciona as fileiras sobre projeções sem `coverPath` (estáveis enquanto só capas mudam) e hidrata só os itens exibidos — ver [Tela Inicial](../interface/Tela%20Inicial.md).
 - A fila é **LIFO**, não FIFO: o pedido mais recente é atendido primeiro. Como cada card pede sua capa só quando entra na composição da tela, isso prioriza naturalmente os itens que estão sob o dedo do usuário durante um scroll longo, em vez de processar em ordem de uma fila que pode ter milhares de pedidos acumulados.
 - Pedidos duplicados (duas telas pedindo a mesma capa ao mesmo tempo) são deduplicados por chave.
 - Ao trocar de pasta, os pedidos pendentes daquela tela são descartados imediatamente — só o que já estava em execução termina.

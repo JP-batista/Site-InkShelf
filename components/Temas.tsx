@@ -1,7 +1,7 @@
 "use client";
 
 import { AppIcon } from "./theme/AppIcon";
-import { THEMES, useTheme } from "./theme/ThemeProvider";
+import { DEFAULT_ACCENT, THEMES, useTheme } from "./theme/ThemeProvider";
 import styles from "./Temas.module.css";
 
 function MiniPreview({ variant }: { variant: "dark" | "light" }) {
@@ -67,18 +67,34 @@ export function Temas() {
       </div>
 
       <div className={styles.swatches}>
-        {THEMES.map((theme) => (
-          <button
-            key={theme.hex}
-            type="button"
-            aria-label={theme.name}
-            aria-pressed={accent === theme.hex}
-            onClick={() => setAccent(theme.hex)}
-            className={`${styles.swatch} ${accent === theme.hex ? styles.swatchActive : ""}`}
-            style={{ background: theme.hex }}
-          />
-        ))}
+        {THEMES.map((theme) => {
+          const isFree = theme.hex === DEFAULT_ACCENT;
+          return (
+            <button
+              key={theme.hex}
+              type="button"
+              aria-label={`${theme.name}${isFree ? "" : " (Premium)"}`}
+              aria-pressed={accent === theme.hex}
+              onClick={() => setAccent(theme.hex)}
+              className={`${styles.swatch} ${accent === theme.hex ? styles.swatchActive : ""}`}
+              style={{ background: theme.hex }}
+            >
+              {!isFree && (
+                <span className={styles.swatchLock} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <rect x="5" y="11" width="14" height="9" rx="2" />
+                    <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+                  </svg>
+                </span>
+              )}
+            </button>
+          );
+        })}
       </div>
+      <p className={styles.swatchesNote}>
+        Vermelho é grátis. As outras 7 cores fazem parte do{" "}
+        <a href="#premium">InkShelf Premium</a>.
+      </p>
 
       <div className={styles.previews}>
         <MiniPreview variant="dark" />

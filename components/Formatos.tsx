@@ -3,8 +3,8 @@ import styles from "./Formatos.module.css";
 const ITEMS: { label: string; tone: "faint" | "accent" | "text" }[] = [
   { label: "CBZ", tone: "faint" },
   { label: "CBR", tone: "accent" },
-  { label: "ZIP", tone: "faint" },
-  { label: "RAR", tone: "text" },
+  { label: "CB7", tone: "text" },
+  { label: "CBT", tone: "faint" },
   { label: "PDF", tone: "faint" },
   { label: "EPUB", tone: "accent" },
   { label: "·", tone: "faint" },

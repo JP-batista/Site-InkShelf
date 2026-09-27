@@ -13,3 +13,5 @@ Dois interruptores independentes: ativar/desativar Histórico, ativar/desativar 
 ## Atalhos
 
 Três links diretos, cada um com uma prévia da contagem atual: ver o Histórico completo, ver as Estatísticas completas, e ver os Marcadores — os três destinos que dependem, de uma forma ou de outra, de dados acumulados ao longo do uso.
+
+Histórico completo e Estatísticas detalhadas exigem assinatura (ver [Assinatura](../../03%20-%20Assinatura.md)) — as duas linhas mostram um selo de premium e abrem um paywall em vez de navegar para quem não assina; a trava de verdade fica no destino da navegação, não só no botão. Marcadores continua disponível de graça. Os toggles de ativar Histórico/Estatísticas (que só controlam se o app REGISTRA os dados) continuam grátis para todos.

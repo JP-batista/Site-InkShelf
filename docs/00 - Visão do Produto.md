@@ -28,7 +28,11 @@ Para quem já tem um acervo pessoal de quadrinhos/PDFs/EPUBs organizado em pasta
 
 ## Formatos suportados
 
-`CBZ`, `CBR` (RAR4 e RAR5), `PDF`, `EPUB`, além de `ZIP`/`RAR` genéricos tratados como arquivos de página. Metadados de `ComicInfo.xml`, quando presentes no arquivo, são lidos e aproveitados na busca e nas telas de detalhe.
+`CBZ`, `CBR` (RAR4 e RAR5), `CB7` (7-Zip), `CBT` (TAR), `PDF`, `EPUB`, além de `ZIP`/`RAR`/`7Z`/`TAR` genéricos tratados como arquivos de página. Metadados de `ComicInfo.xml`, quando presentes no arquivo, são lidos e aproveitados na busca e nas telas de detalhe.
+
+## Assinatura (Premium)
+
+O app é gratuito para leitura local (pastas, EPUB, tema vermelho, favoritos, Tela Início). Uma assinatura opcional, **InkShelf Premium**, desbloqueia Modo Painel, Modo Livro, rolagem automática, os demais 7 temas de cor, conexão com servidores Komga/Kavita, histórico completo e estatísticas detalhadas — ver [Assinatura](03%20-%20Assinatura.md).
 
 ## O que o InkShelf não é
 
@@ -40,4 +44,4 @@ Delimitar o escopo é tão parte da visão de produto quanto descrever o que exi
 
 ## Estado atual
 
-App nativo Android (Kotlin + Jetpack Compose), em desenvolvimento ativo, versão `1.0.5`. Arquitetura e decisões técnicas em detalhe estão em [02 - Arquitetura Geral](02%20-%20Arquitetura%20Geral.md).
+App nativo Android (Kotlin + Jetpack Compose), em desenvolvimento ativo, versão `1.1.1`, disponível na [Google Play](https://play.google.com/store/apps/details?id=com.jotape.inkshelf). Arquitetura e decisões técnicas em detalhe estão em [02 - Arquitetura Geral](02%20-%20Arquitetura%20Geral.md).

@@ -1,5 +1,7 @@
 # Handoff: Site promocional do InkShelf (Next.js)
 
+> **Nota (2026-09-26):** este documento é o brief de design ORIGINAL, mantido como referência histórica de tokens/estética. O site já evoluiu além dele — CTA agora aponta direto pra Play Store (app publicado, não mais "em breve"/teste fechado), e foram adicionadas as seções `FontesRemotas` (Komga/Kavita) e `Premium` (grátis vs. assinatura), com selos de "Premium" em Temas e nos Modos de Leitura. Pra estado atual, ver `app/page.tsx` e os componentes diretamente.
+
 ## Visão geral
 Landing page promocional de **página única** para o InkShelf — um leitor de HQs e livros digitais para Android (CBZ, CBR, ZIP, RAR, PDF, EPUB). O site apresenta o app, detalha todas as funcionalidades e converte para o download ("Em breve no Google Play"). Idioma: **Português (BR)**. Estética: **dark premium** ("leitor noturno"), com um sistema de **8 temas de cor** que troca o destaque do site e os ícones ao vivo.
 

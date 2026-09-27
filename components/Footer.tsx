@@ -15,12 +15,13 @@ export function Footer() {
         <a href="#recursos">Recursos</a>
         <a href="#leitor">Leitor</a>
         <a href="#temas">Temas</a>
+        <a href="#premium">Premium</a>
         <a href="#faq">FAQ</a>
         <Link href="/docs">Documentação</Link>
         <Link href="/privacidade">Privacidade</Link>
       </div>
       <div className={styles.tagline}>
-        Leitor de HQs e livros para Android · CBZ · CBR · ZIP · RAR · PDF ·
+        Leitor de HQs e livros para Android · CBZ · CBR · CB7 · CBT · PDF ·
         EPUB
       </div>
     </footer>

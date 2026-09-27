@@ -1,7 +1,9 @@
 import { PhoneMockup } from "./PhoneMockup";
 import styles from "./Hero.module.css";
 
-const FORMATS = ["CBZ", "CBR", "ZIP", "RAR", "PDF", "EPUB"];
+const FORMATS = ["CBZ", "CBR", "CB7", "CBT", "PDF", "EPUB"];
+const PLAY_STORE_URL =
+  "https://play.google.com/store/apps/details?id=com.jotape.inkshelf";
 
 export function Hero() {
   return (
@@ -24,7 +26,9 @@ export function Hero() {
         </p>
         <div className={styles.actions}>
           <a
-            href="mailto:inkshelfapp@gmail.com?subject=Quero%20participar%20do%20teste%20do%20InkShelf%20na%20Play%20Store&body=Ol%C3%A1!%20Gostaria%20de%20participar%20do%20teste%20fechado%20do%20InkShelf%20na%20Google%20Play.%0A%0AMeu%20e-mail%20do%20Google%20(Gmail)%20%C3%A9%3A%20"
+            href={PLAY_STORE_URL}
+            target="_blank"
+            rel="noreferrer"
             className={styles.playButton}
           >
             <svg
@@ -41,8 +45,8 @@ export function Hero() {
               <path d="m3 7 9 6 9-6" />
             </svg>
             <span className={styles.playLabel}>
-              <span className={styles.playSmall}>Entrar no teste</span>
-              <span className={styles.playBig}>Google Play (Beta)</span>
+              <span className={styles.playSmall}>Baixar na</span>
+              <span className={styles.playBig}>Google Play</span>
             </span>
           </a>
           <a href="#recursos" className={styles.secondaryButton}>
@@ -61,12 +65,6 @@ export function Hero() {
             </svg>
           </a>
         </div>
-        <p className={styles.hint}>
-          Para participar, envie um e-mail para{" "}
-          <strong>inkshelfapp@gmail.com</strong> informando o e-mail que
-          deseja usar no teste e dizendo que gostaria de participar do teste
-          do InkShelf.
-        </p>
         <div className={styles.formats}>
           <span className={styles.formatsLabel}>Suporta</span>
           {FORMATS.map((f) => (

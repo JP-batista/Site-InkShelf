@@ -3,11 +3,15 @@ import styles from "./Faq.module.css";
 const QUESTIONS = [
   {
     q: "O InkShelf baixa ou encontra arquivos para mim?",
-    a: "Não. O InkShelf é apenas um leitor e organizador. Ele mostra os arquivos que já estão no seu aparelho — você aponta as pastas e ele cuida do resto.",
+    a: "Não. O InkShelf é um leitor e organizador. Ele mostra os arquivos que já estão no seu aparelho — você aponta as pastas e ele cuida do resto. Opcionalmente, também conecta a um servidor Komga ou Kavita que você mesmo hospeda; nunca uma nuvem ou catálogo do InkShelf.",
   },
   {
     q: "Quais formatos são suportados?",
-    a: "CBZ, CBR, ZIP e RAR abrem no leitor de quadrinhos, junto com PDF. Arquivos EPUB abrem no leitor de livros dedicado.",
+    a: "CBZ, CBR (RAR4 e RAR5), CB7 (7-Zip) e CBT (TAR) abrem no leitor de quadrinhos, junto com PDF. Arquivos EPUB abrem no leitor de livros dedicado.",
+  },
+  {
+    q: "O InkShelf é gratuito?",
+    a: "Sim — biblioteca local, leitura normal e contínua, favoritos e o tema Vermelho são grátis para sempre. Uma assinatura opcional (InkShelf Premium) desbloqueia Modo Painel, Modo Livro, rolagem automática, os outros 7 temas, servidores remotos e histórico/estatísticas completos.",
   },
   {
     q: "Posso adicionar mais de uma pasta?",
@@ -19,7 +23,7 @@ const QUESTIONS = [
   },
   {
     q: "Preciso de internet?",
-    a: "Não. Tudo funciona localmente: o acervo, as capas em cache e o banco de dados SQLite ficam no seu próprio aparelho.",
+    a: "Não, para o uso local: o acervo, as capas em cache e o banco de dados ficam no seu próprio aparelho. Só é preciso rede se você optar por conectar um servidor remoto (Komga/Kavita) ou verificar sua assinatura.",
   },
 ];
 

@@ -16,6 +16,7 @@ export function Nav() {
           <a href="#telas">Telas</a>
           <a href="#leitor">Leitor</a>
           <a href="#temas">Temas</a>
+          <a href="#premium">Premium</a>
           <a href="#faq">FAQ</a>
         </div>
         <a href="#baixar" className={styles.cta}>

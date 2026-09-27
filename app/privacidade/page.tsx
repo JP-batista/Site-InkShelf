@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Política de Privacidade — InkShelf",
   description:
-    "Como o InkShelf trata as informações do usuário: funcionamento local por padrão, sincronização remota opcional, sem anúncios e sem venda de dados.",
+    "Como o InkShelf trata as informações do usuário: funcionamento local por padrão, sincronização remota opcional, assinatura via Google Play Billing, sem anúncios e sem venda de dados.",
 };
 
 const SECTIONS: {
@@ -52,31 +52,41 @@ const SECTIONS: {
   },
   {
     num: "05",
+    title: "Assinatura (InkShelf Premium)",
+    body: "O InkShelf oferece uma assinatura opcional que desbloqueia recursos extras do aplicativo. A compra e a renovação são processadas inteiramente pelo Google Play Billing — o InkShelf nunca recebe nem armazena dados de cartão ou pagamento; isso é tratado diretamente pela Google, conforme a política de privacidade dela.",
+    list: [
+      "O aplicativo consulta a Google Play para verificar se a assinatura está ativa, e guarda esse status localmente no dispositivo para funcionar offline depois da primeira verificação;",
+      "Não é necessário criar conta ou fazer login no InkShelf para assinar — a compra usa a conta Google já configurada no aparelho;",
+      "Cancelar a assinatura é feito diretamente pela Google Play, fora do InkShelf.",
+    ],
+  },
+  {
+    num: "06",
     title: "Compartilhamento de dados",
     body: "O InkShelf não vende os dados do usuário. Fora da conexão opcional com um servidor remoto escolhido pelo próprio usuário (ver seção 03), o InkShelf não compartilha arquivos ou informações da biblioteca com terceiros.",
   },
   {
-    num: "06",
+    num: "07",
     title: "Anúncios e serviços de terceiros",
-    body: "Atualmente, o InkShelf não exibe anúncios e não utiliza serviços de terceiros para publicidade.",
+    body: "Atualmente, o InkShelf não exibe anúncios. A compra da assinatura Premium é processada pelo Google Play Billing (ver seção 05). O aplicativo usa o Firebase Analytics (Google) para entender métricas gerais de uso, como número de usuários ativos e de novos usuários — dados agregados, usados para orientar o desenvolvimento do app, nunca vendidos ou usados para anúncios personalizados. O tratamento desses dados pelo Google segue a política de privacidade da própria Google.",
   },
   {
-    num: "07",
+    num: "08",
     title: "Segurança",
     body: "O desenvolvedor adota medidas razoáveis para reduzir riscos de acesso não autorizado às informações tratadas pelo aplicativo, incluindo o uso de criptografia para credenciais salvas no dispositivo. No entanto, nenhum método de armazenamento ou transmissão é totalmente isento de riscos.",
   },
   {
-    num: "08",
+    num: "09",
     title: "Retenção e exclusão de dados",
     body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android. Credenciais de servidores remotos são removidas do dispositivo quando o usuário desconecta a respectiva biblioteca.",
   },
   {
-    num: "09",
+    num: "10",
     title: "Crianças",
     body: "O InkShelf não é direcionado especificamente a crianças e não coleta intencionalmente dados pessoais de crianças.",
   },
   {
-    num: "10",
+    num: "11",
     title: "Alterações nesta política",
     body: "Esta Política de Privacidade pode ser atualizada periodicamente. A versão mais recente estará sempre disponível nesta página.",
   },
@@ -94,6 +104,10 @@ const RESUMO = [
     Seus arquivos só saem do dispositivo se você conectar, por escolha
     própria, um servidor remoto — e, mesmo assim,{" "}
     <strong>só trafegam com o servidor que você mesmo escolheu</strong>.
+  </>,
+  <>
+    Usa o <strong>Firebase Analytics</strong> só para métricas gerais e
+    agregadas de uso — nunca para anúncios personalizados.
   </>,
 ];
 
@@ -156,15 +170,15 @@ export default function Privacidade() {
         <h1 className={styles.title}>Sua leitura fica com você</h1>
         <p className={styles.intro}>
           O InkShelf é um aplicativo de leitura e organização de arquivos
-          digitais — como CBZ, CBR, ZIP, RAR, PDF e EPUB — que funciona
+          digitais — como CBZ, CBR, CB7, CBT, PDF e EPUB — que funciona
           localmente no dispositivo, com suporte opcional a sincronização com
-          um servidor remoto escolhido pelo próprio usuário. Esta política
-          explica, em termos simples, como o app trata as informações do
-          usuário.
+          um servidor remoto escolhido pelo próprio usuário e a uma assinatura
+          opcional (InkShelf Premium). Esta política explica, em termos
+          simples, como o app trata as informações do usuário.
         </p>
         <div className={styles.updatePill}>
           <span className={styles.pillDot} />
-          Última atualização: 29/08/2026
+          Última atualização: 26/09/2026
         </div>
 
         <div className={styles.summaryCard}>
@@ -213,7 +227,7 @@ export default function Privacidade() {
           <div className={styles.contactGlow} aria-hidden="true" />
           <div className={styles.contactInner}>
             <h2 className={styles.sectionTitle}>
-              <span className={styles.sectionNum}>11</span>Contato
+              <span className={styles.sectionNum}>12</span>Contato
             </h2>
             <p className={styles.contactIntro}>
               Em caso de dúvidas sobre esta Política de Privacidade, entre em
@@ -288,7 +302,7 @@ export default function Privacidade() {
           </span>
         </Link>
         <div className={styles.tagline}>
-          Leitor de HQs e livros para Android · CBZ · CBR · ZIP · RAR · PDF ·
+          Leitor de HQs e livros para Android · CBZ · CBR · CB7 · CBT · PDF ·
           EPUB
         </div>
       </footer>

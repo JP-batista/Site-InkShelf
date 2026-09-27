@@ -1,10 +1,11 @@
 import { PhoneMockup } from "./PhoneMockup";
+import { PremiumBadge } from "./PremiumBadge";
 import styles from "./LeitorHQ.module.css";
 
 const FEATURES = [
   {
     title: "Direção de leitura",
-    text: "Da esquerda para a direita (LTR) ou da direita para a esquerda (RTL).",
+    text: "Da esquerda para a direita (LTR) ou da direita para a esquerda (RTL) — o mesmo interruptor cobre leitura ocidental e mangá.",
   },
   {
     title: "Orientação",
@@ -12,11 +13,15 @@ const FEATURES = [
   },
   {
     title: "Ajuste de imagem",
-    text: "Página inteira, altura, largura ou preencher a tela.",
+    text: "Página inteira, altura, largura ou tamanho original.",
   },
   {
     title: "Página dupla",
     text: "Uma, duas lado a lado, ou dupla com capa isolada.",
+  },
+  {
+    title: "Avanço com zoom",
+    text: "Com a página ampliada, avançar revela o resto dela antes de virar — o tamanho do passo é configurável.",
   },
   {
     title: "Modo noturno",
@@ -30,30 +35,32 @@ const FEATURES = [
     title: "Recorte de bordas",
     text: "Corta margens brancas automaticamente.",
   },
-  {
-    title: "Zoom e gestos",
-    text: "Pinch-to-zoom em qualquer parte da página.",
-  },
 ];
 
-const TRANSITIONS = [
+const MODES = [
   {
-    name: "Translate",
-    text: "As páginas se empurram lateralmente — o comportamento clássico.",
-  },
-  { name: "Page", text: "A próxima página desliza por cima da anterior." },
-  {
-    name: "In-place",
-    text: "Páginas fixas com cross-fade suave, sem deslocamento.",
+    name: "Normal",
+    text: "Paginado, uma virada por vez — cinco estilos de transição visual à escolha.",
   },
   {
-    name: "Scale",
-    text: "A próxima página entra em escala e se encaixa com fade.",
+    name: "Contínuo",
+    text: "Rolagem sem quebra entre páginas, sem virada.",
   },
-  { name: "Contínuo", text: "Fluxo sem quebras, uma página após a outra." },
+  {
+    name: "Painel",
+    premium: true,
+    text: "Detecção automática de quadros: foca e amplia painel a painel em vez de página a página.",
+  },
+  {
+    name: "Livro",
+    premium: true,
+    text: "A página vira como papel de verdade — dobra realista, frente e verso simultâneos, sombra na curva.",
+  },
 ];
 
 const CHIPS = [
+  "Rolagem automática (Premium)",
+  "Zonas de toque e botões de volume totalmente personalizáveis",
   "Marcadores com etiqueta",
   "Brilho manual ou automático",
   "Fundo pela cor da página",
@@ -75,7 +82,7 @@ export function LeitorHQ() {
       </div>
 
       <div>
-        <p className="eyebrow">Leitor de HQ · CBZ · CBR · PDF</p>
+        <p className="eyebrow">Leitor de HQ · CBZ · CBR · CB7 · CBT · PDF</p>
         <h2 className={`h2 ${styles.title}`}>
           Um leitor que leva quadrinhos a sério
         </h2>
@@ -94,16 +101,18 @@ export function LeitorHQ() {
         </div>
 
         <div className={styles.transitions}>
-          <h4 className={styles.transitionsTitle}>Transições de tela</h4>
+          <h4 className={styles.transitionsTitle}>Quatro modos de leitura</h4>
           <p className={styles.transitionsSub}>
-            Cinco jeitos de a página mudar — escolha o que combina com sua
-            leitura.
+            Um seletor só, sempre no mesmo lugar — escolha o que combina com
+            sua leitura.
           </p>
           <div className={styles.transitionsGrid}>
-            {TRANSITIONS.map((t) => (
-              <div key={t.name}>
-                <span className={styles.transitionName}>{t.name}</span>
-                <p className={styles.transitionText}>{t.text}</p>
+            {MODES.map((m) => (
+              <div key={m.name}>
+                <span className={styles.transitionName}>
+                  {m.name} {m.premium && <PremiumBadge />}
+                </span>
+                <p className={styles.transitionText}>{m.text}</p>
               </div>
             ))}
           </div>

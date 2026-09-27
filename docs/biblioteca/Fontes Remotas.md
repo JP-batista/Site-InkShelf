@@ -2,6 +2,8 @@
 
 Além de pastas locais (SAF), o InkShelf conecta a servidores [Komga](https://komga.org/) e [Kavita](https://www.kavitareader.com/) self-hosted do usuário. É uma capacidade opcional: quem nunca conecta um servidor tem exatamente o app 100% local descrito em [00 - Visão do Produto](../00%20-%20Visão%20do%20Produto.md); quem conecta ganha bibliotecas remotas convivendo lado a lado com as pastas locais na mesma árvore de navegação, filtros, busca, favoritos e estatísticas.
 
+Conectar uma fonte remota exige assinatura ([Assinatura](../03%20-%20Assinatura.md)) — trava só a conexão de uma fonte NOVA (ou anexar mais bibliotecas a uma já existente); fontes já conectadas antes de existir essa trava continuam sincronizando e lendo normalmente.
+
 Este documento cobre o que é **compartilhado** entre os dois provedores — modelo de dados, fluxo de conexão, credenciais, sincronização de progresso/favoritos, disponibilidade/reconexão, e a decisão de ações em massa não sincronizarem. Detalhes específicos de API/endpoint de cada um ficam em documentos próprios: [Komga](Komga.md) e [Kavita](Kavita.md).
 
 ## Modelo de dados
@@ -64,6 +66,6 @@ Mesmo o toggle individual, que continua sincronizando, passa por `RemoteNetworkG
 
 Itens remotos podem ser baixados pra leitura offline; os arquivos baixados aparecem num hub próprio ("Downloads", em Configurações — visível só quando existe alguma fonte remota conectada) com a mesma lógica de favoritos/leitura das demais telas.
 
-## Limitação conhecida: Bibliotecas Salvas
+## Remover uma biblioteca ou fonte
 
-Um snapshot (ver [Bibliotecas Salvas](../experimental/bibliotecas-salvas/Bibliotecas%20Salvas.md)) copia as tabelas `remote_sources`/`remote_libraries` junto com o resto do banco, mas isso é dado morto: a leitura de arquivos é desabilitada dentro de um snapshot, e a busca de capas ainda não cacheadas depende do app principal continuar com aquela fonte configurada (se a fonte for removida do app principal depois do snapshot, a capa correspondente simplesmente não carrega, sem erro visível).
+Remover a última biblioteca selecionada de uma fonte remove a fonte inteira (credencial incluída). Remover uma biblioteca também apaga os arquivos/pastas locais correspondentes e os caches associados a eles, mas não afeta nada no servidor em si.
