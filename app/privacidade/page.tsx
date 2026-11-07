@@ -67,8 +67,16 @@ const SECTIONS: {
   },
   {
     num: "07",
-    title: "Anúncios e serviços de terceiros",
-    body: "Atualmente, o InkShelf não exibe anúncios. A compra da assinatura Premium é processada pelo Google Play Billing (ver seção 05). O aplicativo usa o Firebase Analytics (Google) para entender métricas gerais de uso, como número de usuários ativos e de novos usuários — dados agregados, usados para orientar o desenvolvimento do app, nunca vendidos ou usados para anúncios personalizados. O tratamento desses dados pelo Google segue a política de privacidade da própria Google.",
+    title: "Anúncios, estatísticas de uso e serviços de terceiros",
+    body: "Atualmente, o InkShelf não exibe anúncios. A compra da assinatura Premium é processada pelo Google Play Billing (ver seção 05). O aplicativo usa o Firebase Analytics (Google) para entender como o app é usado e melhorar a experiência — dados agregados, usados para orientar o desenvolvimento do app e acompanhar a assinatura, nunca vendidos ou usados para anúncios personalizados. O que pode ser coletado:",
+    list: [
+      "Métricas gerais de uso, como número de usuários ativos e de novos usuários;",
+      "Ações dentro do aplicativo, como a exibição das telas da assinatura Premium e o resultado de uma compra (iniciada, concluída, cancelada ou com erro);",
+      "O valor e a moeda das assinaturas, informados pelo Google Play;",
+      "Uma classificação interna da instalação (usuário comum ou instalação de desenvolvimento e teste do próprio desenvolvedor);",
+      "Um identificador da instalação do aplicativo, gerado pelo Firebase, e a localização aproximada, deduzida do endereço IP.",
+    ],
+    after: "O InkShelf não envia nomes de arquivos, títulos de quadrinhos ou livros, caminhos de pastas, endereços de servidores, credenciais, nem o conteúdo de páginas, imagens, anotações ou textos lidos, e não usa o ID de publicidade. Esses dados são mantidos por até 14 meses. Nas versões mais recentes do aplicativo, você pode desativar essa coleta a qualquer momento em Configurações > Sobre > Privacidade. O tratamento desses dados pelo Google segue a política de privacidade da própria Google.",
   },
   {
     num: "08",
@@ -78,7 +86,7 @@ const SECTIONS: {
   {
     num: "09",
     title: "Retenção e exclusão de dados",
-    body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android. Credenciais de servidores remotos são removidas do dispositivo quando o usuário desconecta a respectiva biblioteca.",
+    body: "Como regra geral, os dados utilizados pelo InkShelf permanecem localmente no dispositivo do usuário até que sejam removidos pelo próprio usuário, pela desinstalação do aplicativo ou pela limpeza dos dados do app no sistema Android. Credenciais de servidores remotos são removidas do dispositivo quando o usuário desconecta a respectiva biblioteca. Os dados de estatísticas de uso descritos na seção 07 ficam nos servidores do Firebase (Google) por até 14 meses.",
   },
   {
     num: "10",
@@ -106,8 +114,10 @@ const RESUMO = [
     <strong>só trafegam com o servidor que você mesmo escolheu</strong>.
   </>,
   <>
-    Usa o <strong>Firebase Analytics</strong> só para métricas gerais e
-    agregadas de uso — nunca para anúncios personalizados.
+    Usa o <strong>Firebase Analytics</strong> para estatísticas de uso e da
+    assinatura — sem nomes de arquivos, títulos ou conteúdo da sua biblioteca,
+    e nunca para anúncios personalizados. Você pode desativar essa coleta nas
+    configurações do app.
   </>,
 ];
 
@@ -178,7 +188,7 @@ export default function Privacidade() {
         </p>
         <div className={styles.updatePill}>
           <span className={styles.pillDot} />
-          Última atualização: 26/09/2026
+          Última atualização: 07/11/2026
         </div>
 
         <div className={styles.summaryCard}>
