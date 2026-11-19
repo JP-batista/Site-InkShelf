@@ -11,7 +11,15 @@ const QUESTIONS = [
   },
   {
     q: "O InkShelf é gratuito?",
-    a: "Sim — biblioteca local, leitura normal e contínua, favoritos e o tema Vermelho são grátis para sempre. Uma assinatura opcional (InkShelf Premium) desbloqueia Modo Painel, Modo Livro, rolagem automática, os outros 7 temas, servidores remotos e histórico/estatísticas completos.",
+    a: "Sim — biblioteca local, leitura normal e contínua, favoritos e o tema Vermelho são grátis para sempre. Uma assinatura opcional (InkShelf Premium) desbloqueia os modos Painel, Balão e Livro, rolagem automática, Listas de Leitura ilimitadas e sincronizadas, os recursos extras do leitor de EPUB (destaques, notas, busca, ouvir), os outros 7 temas, várias fontes remotas e histórico/estatísticas completos. Há 7 dias de teste grátis.",
+  },
+  {
+    q: "O Modo Balão manda minhas páginas para a internet?",
+    a: "Não. A detecção dos balões roda no próprio aparelho, com um modelo que já vem dentro do app — sem rede e sem chave de API. A detecção é automática e pode errar: há uma tela para corrigir os balões e a ordem de leitura de cada página, e a correção fica guardada.",
+  },
+  {
+    q: "Posso testar o Premium antes de pagar?",
+    a: "Sim. Os planos mensal (R$ 5,99) e anual (R$ 59,99) têm 7 dias de teste grátis, uma vez por conta, para quem nunca assinou. Você cancela pela Google Play quando quiser.",
   },
   {
     q: "Posso adicionar mais de uma pasta?",

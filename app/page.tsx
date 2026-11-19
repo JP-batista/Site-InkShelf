@@ -6,8 +6,10 @@ import { FontesRemotas } from "@/components/FontesRemotas";
 import { CincoTelas } from "@/components/CincoTelas";
 import { ModosVisualizacao } from "@/components/ModosVisualizacao";
 import { LeitorHQ } from "@/components/LeitorHQ";
+import { DemoModos } from "@/components/DemoModos";
 import { LeitorEpub } from "@/components/LeitorEpub";
 import { TelaInicial } from "@/components/TelaInicial";
+import { ListasLeitura } from "@/components/ListasLeitura";
 import { Temas } from "@/components/Temas";
 import { Premium } from "@/components/Premium";
 import { Faq } from "@/components/Faq";
@@ -27,8 +29,10 @@ export default function Home() {
       <CincoTelas />
       <ModosVisualizacao />
       <LeitorHQ />
+      <DemoModos />
       <LeitorEpub />
       <TelaInicial />
+      <ListasLeitura />
       <Temas />
       <Premium />
       <Faq />

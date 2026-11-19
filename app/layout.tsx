@@ -27,7 +27,7 @@ const merriweather = Merriweather({
 export const metadata: Metadata = {
   title: "InkShelf — Leitor de HQs e livros para Android",
   description:
-    "O InkShelf organiza os quadrinhos e livros que já estão no seu aparelho — CBZ, CBR, CB7, CBT, PDF e EPUB — com Modo Painel, Modo Livro, servidores Komga/Kavita e ferramentas de leitura de verdade. Grátis para começar.",
+    "O InkShelf organiza os quadrinhos e livros que já estão no seu aparelho — CBZ, CBR, CB7, CBT, PDF e EPUB — com os modos Painel, Balão e Livro, Listas de Leitura, servidores Komga/Kavita e ferramentas de leitura de verdade. Grátis para começar.",
 };
 
 // Reidrata o accent do localStorage antes do primeiro paint (evita flash do tema padrão).

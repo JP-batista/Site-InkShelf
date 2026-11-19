@@ -39,3 +39,7 @@ Baixar um item Komga pra leitura offline usa `KomgaDownloadService` (fila serial
 ## Sincronização de biblioteca
 
 `KomgaScanner` lê bibliotecas/séries/livros do servidor e o merge com o Room segue a filosofia geral descrita em [Fontes Remotas](Fontes%20Remotas.md#sincronização). Bibliotecas grandes rodam via `KomgaSyncService` (serviço de 1º plano com notificação de progresso).
+
+## Listas de Leitura
+
+As Read Lists do Komga alimentam as [Listas de Leitura](Listas%20de%20Leitura.md) do app: são importadas no fim da sincronização e as edições feitas no app voltam para o servidor (Premium). Nenhuma lista do servidor é apagada por engano — apagar no servidor só acontece com confirmação explícita.

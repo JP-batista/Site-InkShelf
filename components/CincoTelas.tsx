@@ -14,7 +14,7 @@ const iconProps = {
 const CARDS = [
   {
     title: "Biblioteca",
-    text: "A tela principal. Navega o acervo em pastas, com breadcrumbs, filtros, ordenação e busca.",
+    text: "A tela principal. Navega o acervo em pastas, com breadcrumbs, filtros, ordenação e busca. Fixe pastas e arquivos no topo.",
     icon: (
       <svg {...iconProps}>
         <rect x="3" y="3" width="7" height="7" rx="1" />

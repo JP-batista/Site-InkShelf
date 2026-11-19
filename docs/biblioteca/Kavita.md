@@ -40,3 +40,7 @@ Uma sincronização de biblioteca grande mostra uma barra de progresso real (nã
 ## Favoritos
 
 O Kavita não tem favoritos nativos por capítulo (só "Want to Read" por série inteira). O InkShelf usa uma **Reading List** chamada "Favoritos" como substituto — ver o mecanismo geral em [Fontes Remotas](Fontes%20Remotas.md#favoritos-bidirecionais). Diferente do Komga, a API de reading list do Kavita é **incremental de verdade**: adicionar (`update-by-chapter`) e remover (`delete-item`) afetam só o item em questão, sem reescrever a lista inteira — inclusive dá pra remover um item específico, algo que a própria interface web do Kavita não expõe. `KavitaFavoritesSync.push` faz um diff contra o estado atual da lista no servidor e só envia os deltas.
+
+## Listas de Leitura
+
+As Reading Lists do Kavita alimentam as [Listas de Leitura](Listas%20de%20Leitura.md) do app: são importadas no fim da sincronização e as edições feitas no app voltam para o servidor (Premium). Nenhuma lista do servidor é apagada por engano — apagar no servidor só acontece com confirmação explícita.

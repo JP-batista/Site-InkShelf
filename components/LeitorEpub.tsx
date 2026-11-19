@@ -2,20 +2,20 @@ import styles from "./LeitorEpub.module.css";
 
 const CHECKS = [
   {
-    strong: "Texto de 20% a 300%",
-    rest: "em passos de 10%, preservando o ponto de leitura.",
+    strong: "Leitura sob medida",
+    rest: "temas, fonte e tamanho, entrelinha, espaçamento, alinhamento, hifenização, margens, brilho e luz quente; modos Paginado, Rolagem e Duas colunas.",
   },
   {
-    strong: "Seis fontes",
-    rest: "Merriweather, Alice, Comfortaa, Droid Serif, Noto Serif e Roboto.",
+    strong: "Índice, marcadores e notas de rodapé",
+    rest: "as notas abrem em popup e os saltos têm botão Voltar; “Sobre o livro” mostra série, editora, sinopse e seu tempo de leitura.",
   },
   {
-    strong: "Modo escuro",
-    rest: "inverte o conteúdo via CSS, sem forçar a vista.",
+    strong: "Anotações num lugar só",
+    rest: "marcadores, destaques e notas de todos os seus livros, com busca e filtros, abrindo o livro direto no trecho.",
   },
   {
-    strong: "Barra deslizante",
-    rest: "salta para qualquer ponto; a paginação conta todos os capítulos.",
+    strong: "Recursos Premium",
+    rest: "destaques coloridos e notas, busca no livro, ouvir em voz alta, rolagem automática, exportar anotações e fontes próprias.",
   },
 ];
 
@@ -28,9 +28,9 @@ export function LeitorEpub() {
           Livros com tipografia de verdade
         </h2>
         <p className={styles.lead}>
-          Cada capítulo vira páginas reais com paginação por colunas — a
-          largura exata da tela, sem rolagem infinita. A posição de leitura é
-          salva e restaurada sozinha.
+          Um leitor próprio, com a posição exata: trocar a fonte, girar a
+          tela ou alternar o modo imersivo mantém o trecho em que você estava.
+          A posição de leitura é salva e restaurada sozinha.
         </p>
         <div className={styles.checks}>
           {CHECKS.map((item) => (
@@ -57,9 +57,8 @@ export function LeitorEpub() {
           ))}
         </div>
         <p className={styles.note}>
-          Na primeira abertura, uma tela de preparação mede as páginas de cada
-          capítulo — e guarda esse cálculo em cache para cada combinação de
-          zoom, fonte e tela.
+          Se a assinatura acabar, você continua podendo editar, trocar a cor e
+          apagar os destaques e notas que já criou.
         </p>
       </div>
 

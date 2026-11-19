@@ -10,14 +10,19 @@ const FREE_ITEMS = [
   "Avanço com zoom configurável",
   "Tema Vermelho, claro e escuro",
   "Favoritos, marcadores e Tela Inicial",
+  "1 fonte remota (Komga ou Kavita)",
+  "Até 2 Listas de Leitura, sem sincronizar com servidor",
 ];
 
 const PREMIUM_ITEMS = [
-  "Modo Painel — navegação automática quadro a quadro",
+  "Modo Painel — o quadro atual ampliado no centro da tela",
+  "Modo Balão — balão a balão, ampliado, na ordem de leitura",
   "Modo Livro — dobra de papel realista",
   "Rolagem automática das páginas",
+  "Listas de Leitura ilimitadas, sincronizadas com Komga e Kavita",
+  "EPUB: destaques e notas, busca, ouvir em voz alta, exportar anotações e fontes próprias",
   "As outras 7 cores de tema",
-  "Servidores remotos Komga e Kavita",
+  "Várias fontes remotas Komga e Kavita",
   "Histórico completo de leitura",
   "Estatísticas detalhadas",
 ];
@@ -76,6 +81,9 @@ export function Premium() {
               R$ 5,99<span className={styles.priceSuffix}>/mês</span>
             </span>
           </div>
+          <p className={styles.priceNote}>
+            ou R$ 59,99/ano · 7 dias de teste grátis
+          </p>
           <ul className={styles.list}>
             {PREMIUM_ITEMS.map((item) => (
               <li key={item}>
@@ -98,7 +106,8 @@ export function Premium() {
       </div>
 
       <p className={styles.footnote}>
-        Assinatura recorrente via Google Play, cancele quando quiser. Preço
+        Assinatura recorrente via Google Play, cancele quando quiser. O teste
+        grátis de 7 dias vale uma vez por conta, para quem nunca assinou. Preço
         convertido automaticamente pelo Play na moeda local. Sem conta ou
         cadastro no InkShelf — só o login que já existe na Google Play.
       </p>

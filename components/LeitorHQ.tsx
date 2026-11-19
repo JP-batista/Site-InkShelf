@@ -40,7 +40,7 @@ const FEATURES = [
 const MODES = [
   {
     name: "Normal",
-    text: "Paginado, uma virada por vez — cinco estilos de transição visual à escolha.",
+    text: "Paginado, uma virada por vez — três estilos de transição à escolha.",
   },
   {
     name: "Contínuo",
@@ -49,17 +49,24 @@ const MODES = [
   {
     name: "Painel",
     premium: true,
-    text: "Detecção automática de quadros: foca e amplia painel a painel em vez de página a página.",
+    text: "Detecção automática de quadros: o quadro atual é ampliado no centro da tela e o resto escurece, painel a painel.",
+  },
+  {
+    name: "Balão",
+    premium: true,
+    text: "Detecta os balões de fala e destaca um por vez, ampliado no próprio formato, na ordem de leitura. A detecção roda no aparelho, sem internet.",
   },
   {
     name: "Livro",
     premium: true,
-    text: "A página vira como papel de verdade — dobra realista, frente e verso simultâneos, sombra na curva.",
+    text: "A página vira como papel de verdade — a dobra segue o ponto onde você pega a folha, com frente e verso e sombra na curva.",
   },
 ];
 
 const CHIPS = [
   "Rolagem automática (Premium)",
+  "Toque e segure num balão para destacá-lo em qualquer modo (Premium)",
+  "Corrija balões e a ordem de leitura de uma página quando precisar (Premium)",
   "Zonas de toque e botões de volume totalmente personalizáveis",
   "Marcadores com etiqueta",
   "Brilho manual ou automático",
@@ -101,10 +108,14 @@ export function LeitorHQ() {
         </div>
 
         <div className={styles.transitions}>
-          <h4 className={styles.transitionsTitle}>Quatro modos de leitura</h4>
+          <h4 className={styles.transitionsTitle}>Cinco modos de leitura</h4>
           <p className={styles.transitionsSub}>
             Um seletor só, sempre no mesmo lugar — escolha o que combina com
-            sua leitura.
+            sua leitura.{" "}
+            <a href="#demo" className={styles.demoLink}>
+              Veja Painel, Balão e Livro funcionando
+            </a>
+            .
           </p>
           <div className={styles.transitionsGrid}>
             {MODES.map((m) => (

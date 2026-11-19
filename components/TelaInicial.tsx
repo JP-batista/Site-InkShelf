@@ -16,6 +16,10 @@ const SECTIONS = [
     text: "Seu histórico recente, quando habilitado.",
   },
   {
+    title: "Listas de Leitura",
+    text: "Cartões com as suas listas; ao ler a partir de uma, a fila “Na sequência” sugere o próximo da lista.",
+  },
+  {
     title: "Favoritos e Atalhos",
     text: "Espelham seus favoritos e acessos rápidos.",
   },

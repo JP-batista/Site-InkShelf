@@ -9,7 +9,8 @@ Fluxo de primeiro uso, em passos sequenciais, que já aplica a filosofia de opt-
 3. **Modo de navegação** — escolha entre abrir o app na Tela Inicial (padrão) ou ir direto para a Biblioteca.
 4. **Aparência** — escolha entre tema claro ou escuro (a cor de destaque, entre 8 opções, fica para depois, em Configurações).
 5. **Recursos** — três opt-ins apresentados lado a lado: Notificações, Estatísticas e Histórico, cada um com descrição curta do que ativa.
-6. **Pasta raiz** — abre o mesmo diálogo unificado "Adicionar pasta" usado em Configurações (ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md)): pasta local (acessada diretamente no aparelho, sem copiar ou enviar nada pra fora dele) **ou**, opcionalmente, conectar um servidor Komga/Kavita já aqui no primeiro uso. É possível pular esse passo e adicionar uma fonte depois.
+6. **Assinatura** — apresenta o InkShelf Premium, com a lista de benefícios e o teste grátis de 7 dias; pode ser pulada e a assinatura fica sempre disponível depois, em Configurações.
+7. **Pasta raiz** — abre o mesmo diálogo unificado "Adicionar pasta" usado em Configurações (ver [Fontes Remotas](../biblioteca/Fontes%20Remotas.md)): pasta local (acessada diretamente no aparelho, sem copiar ou enviar nada pra fora dele) **ou**, opcionalmente, conectar um servidor Komga/Kavita já aqui no primeiro uso. É possível pular esse passo e adicionar uma fonte depois.
 
 ## Navegação dentro do fluxo
 

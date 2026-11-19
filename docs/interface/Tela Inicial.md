@@ -19,6 +19,8 @@ Abaixo do carrossel, uma sequência de seções, cada uma opcional:
 | Arquivos na raiz | Arquivos que ficam diretamente numa pasta raiz, sem estar dentro de nenhuma subpasta |
 | Últimos concluídos | Os arquivos mais recentemente marcados como lidos |
 | Favoritos | Amostra dos itens favoritados — ver [Favoritos](../biblioteca/Favoritos.md) |
+| Listas de Leitura | Cartões das suas listas — ver [Listas de Leitura](../biblioteca/Listas%20de%20Leitura.md) |
+| Na sequência | Ao ler a partir de uma lista, sugere "Próximo em …" com o próximo arquivo da lista |
 | Atalhos | Acesso rápido às abas principais do app |
 
 ## Personalização

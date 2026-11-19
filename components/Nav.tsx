@@ -15,6 +15,7 @@ export function Nav() {
           <a href="#recursos">Recursos</a>
           <a href="#telas">Telas</a>
           <a href="#leitor">Leitor</a>
+          <a href="#demo">Modos</a>
           <a href="#temas">Temas</a>
           <a href="#premium">Premium</a>
           <a href="#faq">FAQ</a>

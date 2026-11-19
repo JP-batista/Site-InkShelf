@@ -117,3 +117,13 @@
     grid-template-columns: 1fr;
   }
 }
+
+.demoLink {
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.demoLink:hover {
+  text-decoration: underline;
+}

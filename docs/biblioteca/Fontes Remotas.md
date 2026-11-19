@@ -2,7 +2,7 @@
 
 Além de pastas locais (SAF), o InkShelf conecta a servidores [Komga](https://komga.org/) e [Kavita](https://www.kavitareader.com/) self-hosted do usuário. É uma capacidade opcional: quem nunca conecta um servidor tem exatamente o app 100% local descrito em [00 - Visão do Produto](../00%20-%20Visão%20do%20Produto.md); quem conecta ganha bibliotecas remotas convivendo lado a lado com as pastas locais na mesma árvore de navegação, filtros, busca, favoritos e estatísticas.
 
-Conectar uma fonte remota exige assinatura ([Assinatura](../03%20-%20Assinatura.md)) — trava só a conexão de uma fonte NOVA (ou anexar mais bibliotecas a uma já existente); fontes já conectadas antes de existir essa trava continuam sincronizando e lendo normalmente.
+O plano grátis permite **uma fonte remota** (um servidor Komga *ou* um Kavita); conectar a segunda em diante exige assinatura ([Assinatura](../03%20-%20Assinatura.md)). Adicionar bibliotecas a uma fonte já conectada continua grátis, e fontes conectadas antes de existir esse limite não são desconectadas.
 
 Este documento cobre o que é **compartilhado** entre os dois provedores — modelo de dados, fluxo de conexão, credenciais, sincronização de progresso/favoritos, disponibilidade/reconexão, e a decisão de ações em massa não sincronizarem. Detalhes específicos de API/endpoint de cada um ficam em documentos próprios: [Komga](Komga.md) e [Kavita](Kavita.md).
 
@@ -69,3 +69,7 @@ Itens remotos podem ser baixados pra leitura offline; os arquivos baixados apare
 ## Remover uma biblioteca ou fonte
 
 Remover a última biblioteca selecionada de uma fonte remove a fonte inteira (credencial incluída). Remover uma biblioteca também apaga os arquivos/pastas locais correspondentes e os caches associados a eles, mas não afeta nada no servidor em si.
+
+## Listas de Leitura
+
+As Read Lists do Komga e as Reading Lists do Kavita (fora a lista "Favoritos") são importadas a cada sincronização e podem receber de volta as edições feitas no app — veja [Listas de Leitura](Listas%20de%20Leitura.md). A sincronização com o servidor é Premium.

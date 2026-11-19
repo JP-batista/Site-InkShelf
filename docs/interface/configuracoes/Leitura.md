@@ -8,7 +8,7 @@ A tela de configuração mais extensa do app — reúne tudo relacionado a como 
 2. **Visualização** — ajuste de imagem, brilho automático, rotação automática, modo imersivo, modo noturno.
 3. **Páginas** — tipo de transição entre páginas, avanço com zoom (tamanho do passo), cortar bordas, borda de página, fundo automático, correção de cor.
 4. **Tela** — manter a tela ligada durante a leitura.
-5. **Modos de leitura** — 3 toggles (Contínuo, Painel, Livro — nessa ordem, Painel primeiro por ser o modo mais importante) mutuamente exclusivos: ativar um desativa os outros; desativar o ativo volta ao Normal. Painel e Livro exigem assinatura (ver [Assinatura](../../03%20-%20Assinatura.md)) e mostram um selo de premium.
+5. **Modos de leitura** — 4 toggles (Contínuo, Painel, Balão, Livro — nessa ordem) mutuamente exclusivos: ativar um desativa os outros; desativar o ativo volta ao Normal. Painel, Balão e Livro exigem assinatura (ver [Assinatura](../../03%20-%20Assinatura.md)) e mostram um selo de premium. O Balão também tem o ajuste do tamanho do balão em destaque (ver [Leitor HQ](../../leitores/Leitor%20HQ.md#modo-balão--premium)).
 6. **Rolagem automática** — Premium; toggle + velocidade (10 níveis) + esperas configuráveis no início/fim de página e tempo de leitura para páginas que cabem inteiras na tela. Ver [Leitor HQ](../../leitores/Leitor%20HQ.md#rolagem-automática--premium).
 7. **Zonas de toque** — editor embutido do mapa de zonas, mesma funcionalidade da tela dedicada (ver [Zonas de Leitura](../../leitores/Zonas%20de%20Leitura.md)).
 8. **Volume** — atribui uma ação (do mesmo conjunto usado nas zonas de toque) para a tecla de volume para cima e outra para a tecla de volume para baixo, tipicamente para virar página sem tocar na tela.

@@ -4,20 +4,35 @@ Leitor de conteúdo paginado — CBZ, CBR (RAR4 e RAR5), CB7 (7-Zip), CBT (TAR),
 
 ## Modos de leitura
 
-Um único seletor reúne os 4 modos de alto nível — cada um é uma combinação derivada dos eixos abaixo (nenhum é um setting novo por si só):
+Um único seletor reúne os 5 modos de alto nível — cada um é uma combinação derivada dos eixos abaixo (nenhum é um setting novo por si só):
 
 | Modo | O que é |
 |---|---|
 | **Normal** | Paginado, uma virada por vez, transição configurável |
 | **Contínuo** | Rolagem sem quebra entre páginas, sem virada |
 | **Painel** — Premium | Navegação automática quadro a quadro (ver abaixo) |
+| **Balão** — Premium | Destaca e amplia um balão de fala por vez, na ordem de leitura (ver abaixo) |
 | **Livro** — Premium | Transição "livro" com dobra de papel (ver abaixo), sugere página dupla |
 
-Ativar o Modo Painel trava automaticamente página única, transição e orientação horizontal (nenhuma dessas opções influencia o modo painel); ao desativar, as três voltam ao valor anterior. Modo Painel e Modo Livro exigem assinatura — ver [Assinatura](../../03%20-%20Assinatura.md); Normal e Contínuo são sempre grátis.
+Ativar o Modo Painel trava automaticamente página única, transição e orientação horizontal (nenhuma dessas opções influencia o modo painel); ao desativar, as três voltam ao valor anterior. Painel, Balão e Livro exigem assinatura — ver [Assinatura](../../03%20-%20Assinatura.md); Normal e Contínuo são sempre grátis.
 
 ## Modo Painel — Premium
 
 Detecção automática de painéis/quadros na página, com navegação quadro a quadro em vez de página a página: ativar foca e amplia automaticamente o primeiro painel detectado e escurece o resto da página; avançar/voltar passa para o próximo/anterior painel, só virando a página de verdade ao passar do último/primeiro painel dela. A detecção é heurística (baseada em contornos/gutters) e não é 100% precisa — em algumas páginas os painéis podem sair incompletos, unidos ou fora de ordem; um aviso é mostrado na primeira ativação (silenciável). Fora do foco automático, dá para soltar o zoom (gesto de 2 dedos) e navegar livremente pela página com 1 dedo; um duplo toque refoca o painel sob o dedo. Gira a tela automaticamente conforme o formato do painel focado (configurável).
+
+## Modo Balão — Premium
+
+Detecta os balões de fala de cada página (e também caixas de narração e texto solto) e destaca um por vez, ampliado sobre a página, na ordem de leitura.
+
+- **Roda no aparelho.** A detecção usa um modelo de visão que já vem dentro do app: sem rede e sem chave de API, e nada da página sai do aparelho. Uma página analisada uma vez fica guardada.
+- **Destaque pelo formato do balão.** O recorte ampliado acompanha o contorno do balão (inclusive o rabinho), com sombra suave. A página atrás não escurece nem muda de zoom — a ideia é ver a imagem com o balão crescendo, diferente do Modo Painel, que isola o quadro.
+- **Ordem de leitura automática**, que acompanha a direção de leitura: ao trocar entre esquerda-para-direita e direita-para-esquerda, os balões se reordenam sozinhos.
+- **Leitura sequencial.** Avançar passa de balão em balão e só vira a página quando eles acabam. Tocar em outro balão troca o destaque; tocar no balão em destaque o esconde, sem sair do modo. Funciona em página única e dupla, com qualquer transição de página.
+- **Toque e segure** em um balão já identificado o destaca em qualquer modo de leitura (Normal, Painel, Contínuo, Livro). Se não houver balão ali, vale a ação de toque longo da zona.
+- **Corrigir balões.** Uma tela permite ajustar, adicionar e remover balões e mudar a ordem da página; ela abre pela engrenagem ao lado de "Balão" no seletor de modos. A correção fica guardada.
+- O tamanho do balão em destaque pode ser ajustado em Configurações > Leitura.
+
+A detecção é automática e não é 100% precisa: em algumas páginas um balão pode ficar de fora ou sair fora de ordem — por isso existe a tela de correção. Um aviso aparece na primeira ativação (silenciável). Painel e Balão não ficam ativos ao mesmo tempo. Sem assinatura, o modo não age e o leitor funciona como no Normal.
 
 ## Direção de leitura: três eixos independentes
 
@@ -58,7 +73,7 @@ A página rola sozinha, num ritmo configurável (10 níveis, relativos ao tamanh
 
 ## Transição entre páginas
 
-No Modo Normal, cinco estilos de transição visual ao virar a página: deslizar (translate), efeito de página (page), sem animação (in-place), escala (scale), ou contínuo — este último é na prática a mesma coisa que o Modo Contínuo (as duas configurações estão amarradas). O estilo **livro** (book) saiu dessa lista: hoje só é acessível através do Modo Livro dedicado (ver acima) — trocar para qualquer outro preset a partir dele volta a transição pra "deslizar", pra nunca sobrar uma transição não-selecionável nas opções.
+No Modo Normal, três estilos de transição visual ao virar a página: deslizar (translate), efeito de página (page), ou sem animação (in-place). Os estilos **livro** (book) e **escala** (scale) saíram dessa lista — livro hoje só é acessível através do Modo Livro dedicado (ver acima; trocar para qualquer outro preset a partir dele volta a transição pra "deslizar", pra nunca sobrar uma transição não-selecionável nas opções); escala foi removida de vez, não existe mais em lugar nenhum.
 
 No **Modo Livro**, a superfície se curva como papel: a dobra pode ser lateral ou diagonal conforme o movimento vertical do dedo, frente e verso aparecem simultaneamente e há sombras na curva e sobre o conteúdo por baixo. A implementação adapta a geometria do android-pagecurl para camadas Compose. O progresso é salvo após a folha assentar.
 
