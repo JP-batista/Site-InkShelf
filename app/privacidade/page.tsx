@@ -72,6 +72,7 @@ const SECTIONS: {
     list: [
       "Métricas gerais de uso, como número de usuários ativos e de novos usuários;",
       "Ações dentro do aplicativo, como a exibição das telas da assinatura Premium e o resultado de uma compra (iniciada, concluída, cancelada ou com erro);",
+      "Os primeiros passos depois de instalar: telas do tutorial vistas, se uma biblioteca foi adicionada, a quantidade de arquivos encontrados em faixas (por exemplo, de 11 a 100), o formato do primeiro arquivo aberto, se ele abriu e se algumas páginas foram lidas;",
       "O valor e a moeda das assinaturas, informados pelo Google Play;",
       "Uma classificação interna da instalação (usuário comum ou instalação de desenvolvimento e teste do próprio desenvolvedor);",
       "Um identificador da instalação do aplicativo, gerado pelo Firebase, e a localização aproximada, deduzida do endereço IP.",
@@ -188,7 +189,7 @@ export default function Privacidade() {
         </p>
         <div className={styles.updatePill}>
           <span className={styles.pillDot} />
-          Última atualização: 07/11/2026
+          Última atualização: 26/12/2026
         </div>
 
         <div className={styles.summaryCard}>
